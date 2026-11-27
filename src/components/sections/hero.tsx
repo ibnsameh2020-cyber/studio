@@ -160,8 +160,8 @@ export default function HeroSection() {
     window.dispatchEvent(new CustomEvent('nav-item-clicked'));
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Offset by 150vh to land deep enough into the first interactive stage
-      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 1.5);
+      // Offset by 220vh to ensure the SequentialStage animations are complete and content is fully revealed
+      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 2.2);
       window.scrollTo({
         top: targetScroll,
         behavior: 'smooth'
@@ -288,8 +288,8 @@ export default function HeroSection() {
                                 <Trophy className="w-16 h-16 text-primary drop-shadow-[0_0_10px_rgba(255,191,0,0.6)]" />
                             )}
                         </div>
-                        {/* Years Overlay - Raised and moved closer */}
-                        <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
+                        {/* Years Overlay - Higher and Tighter Positioning */}
+                        <div className="absolute bottom-10 right-10 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
                             2026
                         </div>
                     </div>
