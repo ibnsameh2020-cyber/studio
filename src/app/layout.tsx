@@ -14,6 +14,7 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
+const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,12 +36,21 @@ export const metadata: Metadata = {
     siteName: 'Sameh Insights',
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: siteImage,
+        width: 1200,
+        height: 630,
+        alt: siteTitle,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
     creator: '@SamehInsights',
+    images: [siteImage],
   },
   icons: {
     icon: '/favicon.ico',
@@ -59,10 +69,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
         
-        {/* WhatsApp Mobile Fallback (Microdata) - Now pointing to internal OG generator */}
+        {/* WhatsApp Mobile Fallback (Microdata) */}
         <meta itemProp="name" content={siteTitle} />
         <meta itemProp="description" content={siteDescription} />
-        <meta itemProp="image" content={`${siteUrl}/opengraph-image`} />
+        <meta itemProp="image" content={siteImage} />
         
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
