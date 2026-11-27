@@ -21,28 +21,31 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <DialogTrigger asChild>
         <Card className={cn(
           "h-full w-full flex flex-col group overflow-hidden cursor-pointer",
-          "bg-card/50 backdrop-blur-lg border border-border/30 transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
+          "bg-card/40 backdrop-blur-lg border border-border/20 transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
         )}>
             {projectImage && (
-              <div className="relative aspect-video overflow-hidden">
-                <div className="absolute inset-0 z-10 pointer-events-none rounded-t-lg ring-1 ring-inset ring-primary/60"></div>
+              <div className="relative aspect-video overflow-hidden border-b border-border/10">
                 <Image
                   src={projectImage.imageUrl}
                   alt={project.title}
                   fill
                   data-ai-hint={projectImage.imageHint}
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
             )}
-            <CardHeader className="p-3 md:p-4 md:pb-4 flex-grow">
-              <Badge variant="secondary" className="mb-2 w-fit text-[9px] md:text-xs font-bold uppercase tracking-widest">{project.category}</Badge>
-              <CardTitle className="font-headline text-xs md:text-base leading-tight font-bold group-hover:text-primary transition-colors">{project.title}</CardTitle>
+            <CardHeader className="p-4 md:p-5 flex-grow space-y-2">
+              <Badge variant="secondary" className="w-fit text-[9px] font-bold uppercase tracking-[0.15em] py-0.5">
+                {project.category}
+              </Badge>
+              <CardTitle className="font-headline text-xs md:text-sm leading-tight font-bold group-hover:text-primary transition-colors line-clamp-3">
+                {project.title}
+              </CardTitle>
             </CardHeader>
-            <CardFooter className="mt-auto p-3 md:p-6 md:pt-0">
-                <div className="flex items-center text-[10px] md:text-sm text-primary group-hover:underline font-bold uppercase tracking-tighter">
+            <CardFooter className="mt-auto p-4 md:p-5 pt-0">
+                <div className="flex items-center text-[10px] text-primary group-hover:underline font-bold uppercase tracking-widest">
                     Case Study
-                    <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-1 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
                 </div>
             </CardFooter>
         </Card>
