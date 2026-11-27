@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "UserProfile": {
@@ -39,7 +40,7 @@
     },
     "Article": {
       "title": "Insight",
-      "description": "Represents a short, public insight.",
+      "description": "Represents a public insight with optional long-form content.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -48,8 +49,10 @@
         "headline": { "type": "string" },
         "hook": { "type": "string" },
         "keyInsight": { "type": "string" },
+        "content": { "type": "string", "description": "Long-form content for the insight." },
         "authorId": { "type": "string" },
         "date": { "type": "string", "format": "date-time" },
+        "language": { "type": "string", "enum": ["ltr", "rtl"] },
         "link": {
           "type": "string",
           "format": "uri",

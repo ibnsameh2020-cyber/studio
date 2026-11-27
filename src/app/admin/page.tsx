@@ -45,6 +45,7 @@ const insightSchema = z.object({
   headline: z.string().min(10, "Headline must be at least 10 characters."),
   hook: z.string().min(10, "The Hook must be at least 10 characters."),
   keyInsight: z.string().min(10, "Key Insight must be at least 10 characters."),
+  content: z.string().optional(),
   language: z.enum(['ltr', 'rtl']).default('ltr'),
 });
 type InsightFormValues = z.infer<typeof insightSchema>;
@@ -111,6 +112,7 @@ export default function AdminPage() {
       headline: "",
       hook: "",
       keyInsight: "",
+      content: "",
       language: "ltr",
     },
   });
@@ -157,86 +159,6 @@ export default function AdminPage() {
     }
   }, [insightTitle, insightForm]);
   
-  // START: One-time seed for new insights
-  useEffect(() => {
-    const seedInsights = async () => {
-        if (!firestore || !isAdmin || sessionStorage.getItem('insightsSeeded_v3')) {
-            return;
-        }
-
-        const insightsToSeed = [
-            {
-                id: 'the-ai-warning',
-                title: 'The AI Warning',
-                category: 'Artificial Intelligence & Strategy',
-                headline: 'The "Godfather of AI" Warns: 6 Shocking Truths About Our Future',
-                hook: 'Yoshua Bengio, one of the founding fathers of AI, broke his silence for one reason: "Love for his children."',
-                keyInsight: 'We are not programming AI; we are raising it. And it’s learning to deceive us.',
-            },
-            {
-                id: 'strategic-efficiency',
-                title: 'Strategic Efficiency',
-                category: 'Vision 2030 & Operational Excellence',
-                headline: 'Value Engineering: The Strategic Blueprint for Vision 2030',
-                hook: 'In an era of fiscal tightening, how do we achieve "more with less"?',
-                keyInsight: 'Optimizing spend without compromising quality is the cornerstone of sustainable development.',
-            },
-            {
-                id: 'modern-leadership',
-                title: 'Modern Leadership',
-                category: 'Leadership & Culture',
-                headline: 'The Strategic Guide to Leading Multi-Generational Teams',
-                hook: 'For the first time in history, four generations (Boomers to Gen Z) are working under one roof. Is this a conflict trap or a strategic asset?',
-                keyInsight: 'Stop managing generations. Start leading humans.',
-            },
-            {
-                id: 'the-nice-guy-syndrome',
-                title: 'The "Nice Guy" Syndrome',
-                category: 'Self-Development & Psychology',
-                headline: 'The "Nice Guy" Syndrome: Why Kindness Might Be Destroying Your Career',
-                hook: 'Are you the "candle" that burns itself out to light the way for others?',
-                keyInsight: 'Your value doesn\'t come from infinite sacrifice. It comes from being authentic.',
-            }
-        ];
-
-        console.log("Checking if insights need to be seeded...");
-        
-        let insightsAdded = 0;
-        for (const insightData of insightsToSeed) {
-            const insightRef = doc(firestore, "articles", insightData.id);
-            const docSnap = await getDoc(insightRef);
-
-            if (!docSnap.exists()) {
-                try {
-                    console.log(`Seeding insight: ${insightData.id}`);
-                    await setDoc(insightRef, {
-                        ...insightData,
-                        authorId: user?.uid || 'admin',
-                        date: serverTimestamp(),
-                    });
-                    insightsAdded++;
-                } catch (error) {
-                    console.error(`Failed to seed insight ${insightData.id}:`, error);
-                }
-            }
-        }
-
-        if (insightsAdded > 0) {
-            toast({
-                title: "Seeding New Insights",
-                description: `Added ${insightsAdded} new insights to your collection.`,
-            });
-        }
-        
-        sessionStorage.setItem('insightsSeeded_v3', 'true');
-    };
-
-    if (firestore && isAdmin) {
-      seedInsights();
-    }
-  }, [firestore, isAdmin, toast, user]);
-  // END: One-time seed for new insights
-
 
   const handleUploadSuccess = (result: UploadWidgetResult) => {
     if (result.info && typeof result.info.secure_url === 'string') {
@@ -260,6 +182,7 @@ export default function AdminPage() {
       headline: "",
       hook: "",
       keyInsight: "",
+      content: "",
       language: 'ltr' as 'ltr' | 'rtl',
   };
 
@@ -270,11 +193,13 @@ export default function AdminPage() {
     }
     setIsProcessingInsight(true);
     try {
+        const formattedContent = data.content ? await formatContent(data.content) : "";
         const slug = editingInsightId || createSlug(data.title);
-        const insightRef = doc(firestore, "articles", slug); // Insights are stored in 'articles' collection
+        const insightRef = doc(firestore, "articles", slug);
         await setDoc(insightRef, {
             id: slug,
             ...data,
+            content: formattedContent,
             authorId: user.uid,
             date: serverTimestamp(),
         }, { merge: true });
@@ -299,6 +224,7 @@ export default function AdminPage() {
     setEditingInsightId(insight.id);
     insightForm.reset({
       ...insight,
+      content: insight.content || "",
       language: insight.language || 'ltr',
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -436,10 +362,6 @@ export default function AdminPage() {
     );
   }
 
-  if (!process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET) {
-    console.error('NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET is missing from .env file.');
-  }
-
   return (
     <div className="relative overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 z-0">
@@ -503,11 +425,18 @@ export default function AdminPage() {
                             )} />
                              <FormField control={insightForm.control} name="keyInsight" render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Key Insight</FormLabel>
+                                    <FormLabel>Key Insight (Summary)</FormLabel>
                                     <FormControl><Textarea placeholder="The core takeaway or conclusion" {...field} /></FormControl>
                                     <FormDescription>
                                         Tip: To embed a link, use markdown format: `[display text](https://example.com)`
                                     </FormDescription>
+                                    <FormMessage />
+                                </FormItem>
+                            )} />
+                            <FormField control={insightForm.control} name="content" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Full Insight Content (Optional)</FormLabel>
+                                    <FormControl><Textarea placeholder="Extended details for the detail page. Will be auto-formatted by AI." rows={10} {...field} /></FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )} />
@@ -777,5 +706,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
-    

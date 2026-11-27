@@ -33,6 +33,7 @@ export type Article = {
   headline: string;
   hook: string;
   keyInsight: string;
+  content?: string;
   authorId: string;
   date: Timestamp | Date | string;
   language?: 'ltr' | 'rtl';
