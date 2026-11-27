@@ -155,6 +155,20 @@ export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const ipmImage = PlaceHolderImages.find(img => img.id === 'cert-algorithmic-pmo');
 
+  const handleScrollToServices = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('nav-item-clicked'));
+    const servicesSection = document.getElementById('services');
+    if (servicesSection) {
+      // Offset by 100vh to land deep enough into the first interactive stage
+      const targetScroll = servicesSection.offsetTop + window.innerHeight;
+      window.scrollTo({
+        top: targetScroll,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <section ref={heroRef} id="hero" className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
       
@@ -204,12 +218,10 @@ export default function HeroSection() {
         </div>
         
         <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Link href="/#services">
-              <Button size="lg" className="group">
-                Audit My Portfolio Strategy
-                <ArrowDown className="w-5 h-5 ml-2 transition-transform group-hover:translate-y-1" />
-              </Button>
-            </Link>
+            <Button size="lg" className="group" onClick={handleScrollToServices}>
+              Audit My Portfolio Strategy
+              <ArrowDown className="w-5 h-5 ml-2 transition-transform group-hover:translate-y-1" />
+            </Button>
             <Link href="/articles">
                 <Button size="lg" variant="outline" className="group">
                     Explore My Manifesto
