@@ -40,6 +40,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: 'Sameh Insights Professional Portfolio Preview',
+        type: 'image/png',
       },
     ],
     locale: 'en_US',
@@ -68,12 +69,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
-        <meta property="og:image" content={siteImage} />
-        <meta property="og:image:secure_url" content={siteImage} />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="twitter:image" content={siteImage} />
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
       </head>
