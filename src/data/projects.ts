@@ -3,6 +3,30 @@ import type { Project } from '@/lib/types';
 
 export const projects: Project[] = [
   {
+    id: 'sio-scorecards',
+    title: 'Power BI Executive Scorecards',
+    category: 'Digital Transformation',
+    shortDescription: 'Replacing manual reporting with automated executive insights.',
+    client: 'Saudi Irrigation Organization (SIO)',
+    scale: 'Across 12 departments.',
+    scope: 'Replaced manual weekly Excel rollups with Power BI executive scorecards.',
+    role: 'Automated the reporting lifecycle, removing 40+ admin hours a month. Improved baseline PM tool maturity and document control.',
+    techStack: ['Power BI', 'Data Automation', 'Business Intelligence'],
+    imagePlaceholderId: 'project-5',
+  },
+  {
+    id: 'governance-reporting',
+    title: 'Audit-Ready Governance Reporting',
+    category: 'Strategic Governance',
+    shortDescription: 'Achieving global standards through rigorous governance reporting.',
+    client: 'Saudi Irrigation Organization (SIO)',
+    scale: 'National Government Level.',
+    scope: 'Developed governance reporting mechanisms supporting ISO/IEC 22301:2019 and DGA Qiyas 2024.',
+    role: 'Supported SIO’s ISO certification (Nov 2024) and achieved a DGA Qiyas 2024 score of 89.06%, ranking #24 of 235 national entities.',
+    techStack: ['ISO/IEC 22301', 'DGA Qiyas', 'Governance', 'Audit'],
+    imagePlaceholderId: 'project-6',
+  },
+  {
     id: 'ksmc-critical-care',
     title: 'Critical Care Infrastructure Expansion',
     category: 'Healthcare Infrastructure',
@@ -41,7 +65,7 @@ export const projects: Project[] = [
     techStack: ['Healthcare IT (HIT)', 'Smart Integration', 'Disaster Recovery'],
     imagePlaceholderId: 'project-3',
   },
-    {
+  {
     id: 'newgiza-smart-city',
     title: 'Smart City Implementation (NewGiza)',
     category: 'Smart Cities & Facility Management',
@@ -55,5 +79,3 @@ export const projects: Project[] = [
     imagePlaceholderId: 'project-4',
   },
 ];
-
-    

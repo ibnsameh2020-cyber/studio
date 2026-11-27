@@ -45,19 +45,6 @@ const clientLogos = [
         ),
     },
     {
-      name: 'Repotech',
-      logo: (
-        <div className="relative w-40 h-16">
-          <Image
-            src="https://i.ibb.co/B202P1JK/R.png"
-            alt="Repotech Logo"
-            fill
-            className="object-contain"
-          />
-        </div>
-      ),
-    },
-    {
       name: 'Method',
       logo: (
         <div className="relative w-40 h-40">

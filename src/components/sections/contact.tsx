@@ -136,7 +136,8 @@ export default function ContactSection() {
                         </div>
                     </div>
                     <h3 className="text-2xl font-headline font-bold text-primary mb-4">Book a Strategic Discovery Call</h3>
-                    <p className="text-muted-foreground mb-8">Skip the back-and-forth emails. Schedule a 15-minute introductory call to see if we are a good fit.</p>
+                    <p className="text-muted-foreground mb-4">Skip the back-and-forth emails. Schedule a 15-minute introductory call to see if we are a good fit.</p>
+                    <p className="text-sm text-primary font-medium mb-8 italic">My CV is shared on request.</p>
                     <Dialog>
                         <DialogTrigger asChild>
                             <Button size="lg" className="w-full group">

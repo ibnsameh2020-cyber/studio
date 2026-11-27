@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from '@/components/ui/button';
@@ -18,7 +19,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const sentences = [
     "Most transformations fail not because of poor strategy, but because of disconnected execution.",
-    "As a strategic advisor for the government and healthcare sectors, I transform $120M+ portfolios from 'cost centers' into 'public value engines'.",
+    "I turn 'cost centers' into 'public value engines'.",
     "I use AI Governance, Value Engineering, and Human-Centric Leadership to bridge the gap."
 ];
 
@@ -26,7 +27,6 @@ const sideLogos = [
     "https://i.ibb.co/kzQmy89/70bee6de-6292-4040-bd78-4b8ed275e938-removalai-preview.png",
     "https://i.ibb.co/pBk2bKKy/536ae902-2fc5-4679-91e6-7af31fcbfea9-removalai-preview.png",
     "https://i.ibb.co/Rps1TB7f/rosmiman-Logo.png",
-    "https://i.ibb.co/B202P1JK/R.png",
     "https://i.ibb.co/GvghpwsX/Method.png",
     "https://i.ibb.co/G4MnBprK/ESG.webp",
     "https://i.ibb.co/j9fm4yYz/Olympus-Corporation-logo-svg.png",
@@ -191,7 +191,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center animate-fade-in-up flex-grow justify-center">
+      <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center animate-fade-in-up flex-grow justify-center lg:max-w-4xl">
         <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-headline font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary-foreground">
           Strategy is Vision. Execution is Reality.
         </h1>
@@ -313,7 +313,7 @@ export default function HeroSection() {
             </div>
             <div className="p-4">
                 <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                    Strategic Planning & PMO Advisor
+                    Strategic Planning & Cost Efficiency Consultant
                     <span className="block my-1.5 text-primary/50">·</span>
                     Driving Efficiency in Major Government Portfolios
                     <span className="block my-1.5 text-primary/50">·</span>
