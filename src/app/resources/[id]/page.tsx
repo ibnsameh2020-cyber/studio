@@ -1,50 +1,62 @@
-
-"use client";
-
-import { doc, getDoc } from 'firebase/firestore';
-import { useFirestore } from '@/firebase/provider';
-import { notFound, useParams } from 'next/navigation';
+import { Metadata } from 'next';
+import { getDocumentServer } from '@/lib/firestore-server';
+import { notFound } from 'next/navigation';
 import ResourceDetailsClient from './resource-details-client';
-import { useEffect, useState } from 'react';
-import { Resource } from '@/lib/types';
-import { Loader2 } from 'lucide-react';
+import { StructuredData } from '@/lib/structured-data';
 
-export default function ResourceDetailsPage() {
-  const { id } = useParams();
-  const firestore = useFirestore();
-  const [resource, setResource] = useState<Resource | null>(null);
-  const [loading, setLoading] = useState(true);
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
 
-  useEffect(() => {
-    if (!firestore || !id) return;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const resource = await getDocumentServer('resources', id);
 
-    const getResource = async () => {
-      const resourceId = Array.isArray(id) ? id[0] : id;
-      const docRef = doc(firestore, 'resources', resourceId);
-      const docSnap = await getDoc(docRef);
+  if (!resource) return { title: 'Resource Not Found' };
 
-      if (docSnap.exists()) {
-        setResource(docSnap.data() as Resource);
-      } else {
-        notFound();
-      }
-      setLoading(false);
-    };
+  return {
+    title: resource.title,
+    description: resource.description,
+    openGraph: {
+      title: resource.title,
+      description: resource.description,
+      type: 'article',
+      url: `https://samehinsights.com/resources/${id}`,
+      publishedTime: resource.date,
+      images: resource.imageUrl ? [{ url: resource.imageUrl }] : undefined,
+    },
+  };
+}
 
-    getResource();
-  }, [firestore, id]);
-
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    );
-  }
+export default async function ResourceDetailsPage({ params }: PageProps) {
+  const { id } = await params;
+  const resource = await getDocumentServer('resources', id);
 
   if (!resource) {
-    return notFound();
+    notFound();
   }
 
-  return <ResourceDetailsClient resource={resource} />;
+  const resourceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: resource.title,
+    description: resource.description,
+    author: {
+      '@type': 'Person',
+      name: 'Eng. Sameh Moussa',
+    },
+    datePublished: resource.date,
+    image: resource.imageUrl,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sameh Insights',
+    },
+  };
+
+  return (
+    <>
+      <StructuredData data={resourceSchema} />
+      <ResourceDetailsClient resource={resource as any} />
+    </>
+  );
 }

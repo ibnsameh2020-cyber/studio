@@ -13,6 +13,10 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
+// Metadata can be exported if the file isn't purely a client component.
+// However, since this page has many client states, I'll keep it as is.
+// The layout will handle its base metadata.
+
 const certificateCategories: Certificate['category'][] = [
     'Strategic Leadership & Governance',
     'Technical Licenses & Authorizations',

@@ -1,50 +1,64 @@
-
-"use client";
-
-import { doc, getDoc } from 'firebase/firestore';
-import { useFirestore } from '@/firebase/provider';
-import { notFound, useParams } from 'next/navigation';
+import { Metadata } from 'next';
+import { getDocumentServer } from '@/lib/firestore-server';
+import { notFound } from 'next/navigation';
 import ArticleDetailsClient from './article-details-client';
-import { useEffect, useState } from 'react';
-import { Article } from '@/lib/types';
-import { Loader2 } from 'lucide-react';
+import { StructuredData } from '@/lib/structured-data';
 
-export default function ArticleDetailsPage() {
-  const { id } = useParams();
-  const firestore = useFirestore();
-  const [article, setArticle] = useState<Article | null>(null);
-  const [loading, setLoading] = useState(true);
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
 
-  useEffect(() => {
-    if (!firestore || !id) return;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const article = await getDocumentServer('articles', id);
 
-    const getArticle = async () => {
-      const articleId = Array.isArray(id) ? id[0] : id;
-      const docRef = doc(firestore, 'articles', articleId);
-      const docSnap = await getDoc(docRef);
+  if (!article) return { title: 'Insight Not Found' };
 
-      if (docSnap.exists()) {
-        setArticle(docSnap.data() as Article);
-      } else {
-        notFound();
-      }
-      setLoading(false);
-    };
+  const title = article.headline || article.title;
+  const description = article.hook || article.keyInsight;
 
-    getArticle();
-  }, [firestore, id]);
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url: `https://samehinsights.com/articles/${id}`,
+      publishedTime: article.date,
+      authors: ['Eng. Sameh Moussa'],
+    },
+  };
+}
 
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    );
-  }
+export default async function ArticleDetailsPage({ params }: PageProps) {
+  const { id } = await params;
+  const article = await getDocumentServer('articles', id);
 
   if (!article) {
-    return notFound();
+    notFound();
   }
 
-  return <ArticleDetailsClient article={article} />;
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.headline || article.title,
+    description: article.hook || article.keyInsight,
+    author: {
+      '@type': 'Person',
+      name: 'Eng. Sameh Moussa',
+    },
+    datePublished: article.date,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sameh Insights',
+    },
+  };
+
+  return (
+    <>
+      <StructuredData data={articleSchema} />
+      <ArticleDetailsClient article={article as any} />
+    </>
+  );
 }

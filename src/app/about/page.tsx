@@ -1,8 +1,13 @@
-
 import AnimatedSection from '@/components/animated-section';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'About Eng. Sameh Moussa',
+  description: 'Discover the journey, philosophy, and strategic mindset of Eng. Sameh Moussa. From engineering roots to strategic governance excellence.',
+};
 
 export default function AboutPage() {
     const aboutImage = PlaceHolderImages.find(img => img.id === 'about-portrait');

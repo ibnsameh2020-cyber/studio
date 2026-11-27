@@ -9,6 +9,7 @@ import { ThemeProvider } from '@/components/shared/theme-provider';
 import BackToTopButton from '@/components/shared/back-to-top-button';
 import FloatingCallButton from '@/components/shared/floating-call-button';
 import SmoothScroll from '@/components/shared/smooth-scroll';
+import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data';
 
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
@@ -23,6 +24,9 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: ['Sameh Moussa', 'Strategic PMO', 'Digital Transformation', 'AI Governance', 'Governance', 'Healthcare IT', 'Saudi Arabia', 'Vision 2030'],
+  alternates: {
+    canonical: siteUrl,
+  },
   authors: [{ name: 'Eng. Sameh Moussa' }],
   creator: 'Eng. Sameh Moussa',
   openGraph: {
@@ -64,13 +68,14 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
-        {/* Force explicit OG Image for platforms like LinkedIn/WhatsApp */}
         <meta property="og:image" content={siteImage} />
         <meta property="og:image:secure_url" content={siteImage} />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="twitter:image" content={siteImage} />
+        <StructuredData data={BASE_PERSON} />
+        <StructuredData data={BASE_WEBSITE} />
       </head>
       <body className={cn("font-body antialiased overflow-x-hidden")}>
         <ThemeProvider
