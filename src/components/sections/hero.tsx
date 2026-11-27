@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from '@/components/ui/button';
@@ -158,7 +159,7 @@ export default function HeroSection() {
     e.preventDefault();
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Offset refined to ensure full reveal and content visibility
+      // Land deep to bypass animations
       const targetScroll = servicesSection.offsetTop + (window.innerHeight * 2.7);
       window.scrollTo({
         top: targetScroll,
@@ -282,8 +283,8 @@ export default function HeroSection() {
                                 <Trophy className="w-16 h-16 text-primary drop-shadow-[0_0_10px_rgba(255,191,0,0.6)]" />
                             )}
                         </div>
-                        {/* 2026 Year Badge - Optimized Positioning */}
-                        <div className="absolute bottom-16 right-16 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
+                        {/* 2026 Year Badge - Adjusted Position: Lower and to the Left */}
+                        <div className="absolute bottom-12 right-20 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
                             2026
                         </div>
                     </div>
