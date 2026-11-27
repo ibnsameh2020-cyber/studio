@@ -13,9 +13,8 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
-// Absolute URL for the preview image. We've added a query param to bust stale mobile caches.
-// IMPORTANT: Ensure the source image file size is under 300KB for best WhatsApp mobile compatibility.
-const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png?v=2';
+// New high-fidelity preview image URL. Query param v=3 used to bust stale mobile caches.
+const siteImage = 'https://i.ibb.co/2Y82ydW1/Untitled-design-4.png?v=3';
 const siteUrl = 'https://samehinsights.com';
 
 export const metadata: Metadata = {
