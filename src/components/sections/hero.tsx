@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button } from '@/components/ui/button';
@@ -74,21 +73,21 @@ const SwitchingHeroText = () => {
                     width: '95%',
                 };
 
-                if (isCurrent) { // Current card, comes from bottom
+                if (isCurrent) { // Current card
                     styles = {
                         ...styles,
                         transform: 'translateY(0) scale(1)',
                         opacity: 1,
                         zIndex: 30,
                     };
-                } else if (position === sentences.length - 1) { // Previous card, goes to back
+                } else if (position === sentences.length - 1) { // Previous card
                     styles = {
                         ...styles,
                         transform: 'translateY(-1.5rem) scale(0.95) rotate(-3deg)',
                         opacity: 1,
                         zIndex: 25,
                     };
-                } else { // All other cards are hidden below, waiting their turn
+                } else { // Hidden cards
                     styles = {
                         ...styles,
                         transform: 'translateY(2rem) scale(0.8)',
@@ -157,11 +156,10 @@ export default function HeroSection() {
 
   const handleScrollToServices = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.dispatchEvent(new CustomEvent('nav-item-clicked'));
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Offset by 250vh to ensure the SequentialStage animations are fully complete and content is perfectly visible
-      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 2.5);
+      // Offset refined to ensure full reveal and content visibility
+      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 2.7);
       window.scrollTo({
         top: targetScroll,
         behavior: 'smooth'
@@ -172,15 +170,13 @@ export default function HeroSection() {
   return (
     <section ref={heroRef} id="hero" className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
       
-      {/* Left-Side Vertical Logo Frame (Translucent Black Box) */}
+      {/* Left-Side Vertical Logo Frame */}
       <div className="absolute top-1/2 -translate-y-[25%] left-8 lg:left-16 hidden lg:block z-30">
         <div className="h-[380px] w-64 bg-black/40 backdrop-blur-xl border border-primary/20 rounded-2xl shadow-2xl overflow-hidden relative flex flex-col">
-            {/* Integrated Header Label - Softened background and higher z-index to mask logos */}
             <div className="pt-6 pb-4 px-4 text-center bg-black/40 backdrop-blur-md z-20 border-b border-white/5">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">You are in good company</p>
             </div>
 
-            {/* Masking blurs - positioned correctly to mask logo entry/exit points */}
             <div className="absolute inset-x-0 top-[60px] h-12 bg-gradient-to-b from-black/40 to-transparent z-10 pointer-events-none"></div>
             <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/40 to-transparent z-10 pointer-events-none"></div>
             
@@ -230,7 +226,7 @@ export default function HeroSection() {
             </Link>
         </div>
 
-        {/* Mobile/Tablet recognition badge - Enhanced Visibility */}
+        {/* Mobile recognition badge */}
         <div className="mt-8 lg:hidden animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Dialog>
                 <DialogTrigger asChild>
@@ -267,13 +263,11 @@ export default function HeroSection() {
         </div>
       </div>
       
-      {/* Right-Side Stack - Vertically Centered */}
+      {/* Right-Side Stack */}
       <div className="absolute top-1/2 -translate-y-1/2 right-8 lg:right-16 w-64 hidden lg:block z-30 space-y-4">
-        {/* IPM Author Badge - Fully Visible Design */}
         <Dialog>
             <DialogTrigger asChild>
                 <div className="cursor-pointer group relative bg-card/60 backdrop-blur-2xl border border-primary/40 rounded-2xl shadow-[0_0_50px_rgba(255,191,0,0.1)] overflow-hidden transition-all duration-500 hover:shadow-primary/30 hover:border-primary/80 hover:-translate-y-2 p-6 flex flex-col items-center">
-                    {/* The Badge Visual - Visible and Striking */}
                     <div className="relative mb-4 w-40 h-40">
                         <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full animate-pulse"></div>
                         <div className="relative w-full h-full flex items-center justify-center overflow-visible">
@@ -288,8 +282,8 @@ export default function HeroSection() {
                                 <Trophy className="w-16 h-16 text-primary drop-shadow-[0_0_10px_rgba(255,191,0,0.6)]" />
                             )}
                         </div>
-                        {/* Years Overlay - Higher and Tighter Positioning */}
-                        <div className="absolute bottom-14 right-14 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
+                        {/* 2026 Year Badge - Optimized Positioning */}
+                        <div className="absolute bottom-16 right-16 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
                             2026
                         </div>
                     </div>
@@ -318,7 +312,6 @@ export default function HeroSection() {
             </DialogContent>
         </Dialog>
 
-        {/* Current Role Card */}
         <div className="bg-card/50 backdrop-blur-xl border border-primary/30 rounded-xl shadow-2xl shadow-primary/10 overflow-hidden transition-all duration-300 hover:shadow-primary/20 hover:border-primary/60 hover:-translate-y-1">
             <div className="bg-primary px-4 py-2">
                 <h3 className="font-headline text-sm font-bold text-primary-foreground text-center tracking-wide">My Current Role</h3>

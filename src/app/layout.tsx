@@ -9,7 +9,6 @@ import { ThemeProvider } from '@/components/shared/theme-provider';
 import BackToTopButton from '@/components/shared/back-to-top-button';
 import FloatingCallButton from '@/components/shared/floating-call-button';
 import SmoothScroll from '@/components/shared/smooth-scroll';
-import NavScrollHint from '@/components/shared/nav-scroll-hint';
 
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
@@ -83,7 +82,6 @@ export default function RootLayout({
           <FirebaseClientProvider>
             <SmoothScroll>
               <Header />
-              <NavScrollHint />
               <main className="relative">
                 <div className="fixed inset-0 bg-background/90 z-[-1]"></div>
                 {children}
