@@ -17,7 +17,7 @@ export function useUser() {
         setUser(user);
         setIsAnonymous(user.isAnonymous);
         
-        const ADMIN_EMAILS = ["ibn.sameh.2020@gmail.com", "same7mousa@gmail.com"];
+        const ADMIN_EMAILS = ["ibn.sameh.2020@gmail.com", "same7moussa@gmail.com"];
         if (user.email && ADMIN_EMAILS.includes(user.email)) {
           setIsAdmin(true);
         } else {
