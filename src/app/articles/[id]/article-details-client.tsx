@@ -99,7 +99,7 @@ export default function ArticleDetailsClient({ article }: { article: Article }) 
 
                 <div className="space-y-12 mb-16">
                     <div className="bg-primary/10 border-l-4 border-primary p-6 md:p-8 rounded-r-xl">
-                        <h2 className="text-lg font-bold uppercase tracking-widest text-primary mb-4">The Strategic Insight</h2>
+                        {/* Label removed for a cleaner look as per user request */}
                         <p className="text-lg md:text-2xl font-medium leading-relaxed">
                             {renderWithLinks(article.keyInsight)}
                         </p>

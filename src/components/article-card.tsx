@@ -63,7 +63,8 @@ export default function ArticleCard({ article }: ArticleCardProps) {
           <p className="text-base text-foreground/90 italic leading-relaxed">
             "{renderWithLinks(article.hook)}"
           </p>
-          <p className="text-base text-foreground font-medium border-l-2 border-primary/30 pl-4">
+          {/* Truncated Key Insight to act as a teaser */}
+          <p className="text-base text-foreground font-medium border-l-2 border-primary/30 pl-4 line-clamp-3">
             {renderWithLinks(article.keyInsight)}
           </p>
         </CardContent>
