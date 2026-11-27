@@ -13,8 +13,6 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
-// New high-fidelity preview image URL. Query param v=3 used to bust stale mobile caches.
-const siteImage = 'https://i.ibb.co/2Y82ydW1/Untitled-design-4.png?v=3';
 const siteUrl = 'https://samehinsights.com';
 
 export const metadata: Metadata = {
@@ -35,15 +33,6 @@ export const metadata: Metadata = {
     description: siteDescription,
     url: siteUrl,
     siteName: 'Sameh Insights',
-    images: [
-      {
-        url: siteImage,
-        width: 1200,
-        height: 630,
-        alt: siteTitle,
-        type: 'image/png',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -51,7 +40,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: [siteImage],
     creator: '@SamehInsights',
   },
   icons: {
@@ -71,10 +59,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
         
-        {/* WhatsApp Mobile Fallback (Microdata) - Crucial for mobile reliability */}
+        {/* WhatsApp Mobile Fallback (Microdata) - Now pointing to internal OG generator */}
         <meta itemProp="name" content={siteTitle} />
         <meta itemProp="description" content={siteDescription} />
-        <meta itemProp="image" content={siteImage} />
+        <meta itemProp="image" content={`${siteUrl}/opengraph-image`} />
         
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
