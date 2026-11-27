@@ -1,3 +1,4 @@
+
 import type { Project } from '@/lib/types';
 import { Card, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -34,14 +35,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 />
               </div>
             )}
-            <CardHeader className="p-2 md:p-4 md:pb-4">
-              <Badge variant="secondary" className="mb-1 md:mb-2 w-fit text-[8px] md:text-xs">{project.category}</Badge>
-              <CardTitle className="font-headline text-[10px] md:text-base leading-tight">{project.title}</CardTitle>
+            <CardHeader className="p-3 md:p-4 md:pb-4 flex-grow">
+              <Badge variant="secondary" className="mb-2 w-fit text-[9px] md:text-xs font-bold uppercase tracking-widest">{project.category}</Badge>
+              <CardTitle className="font-headline text-xs md:text-base leading-tight font-bold group-hover:text-primary transition-colors">{project.title}</CardTitle>
             </CardHeader>
-            <CardFooter className="mt-auto p-2 md:p-6 md:pt-0">
-                <div className="flex items-center text-[8px] md:text-sm text-primary group-hover:underline font-bold uppercase tracking-tighter">
-                    View Case Study
-                    <ArrowRight className="w-2.5 h-2.5 md:w-4 md:h-4 ml-1 transition-transform group-hover:translate-x-1" />
+            <CardFooter className="mt-auto p-3 md:p-6 md:pt-0">
+                <div className="flex items-center text-[10px] md:text-sm text-primary group-hover:underline font-bold uppercase tracking-tighter">
+                    Case Study
+                    <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-1 transition-transform group-hover:translate-x-1" />
                 </div>
             </CardFooter>
         </Card>
