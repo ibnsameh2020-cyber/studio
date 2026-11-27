@@ -32,9 +32,9 @@
     },
     {
       "id": "project-6",
-      "description": "A placeholder image for the sixth project.",
-      "imageUrl": "https://images.unsplash.com/photo-1760226642567-a5315592c810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlY29tbWVyY2UlMjBwbGF0Zm9ybXxlbnwwfHx8fDE3Njg2NDgyODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ecommerce platform"
+      "description": "Government building visual for audit-ready governance project.",
+      "imageUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3Zlcm5tZW50JTIwYnVpbGRpbmd8ZW58MHx8fHwxNzY4NzQwMjc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "government building"
     },
     {
       "id": "article-1",

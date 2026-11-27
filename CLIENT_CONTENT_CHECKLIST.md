@@ -20,12 +20,7 @@ This information is located in `src/app/layout.tsx` and controls how your site a
     *   WhatsApp: `https://wa.me/966565579000`
     *   Facebook: `https://facebook.com`
 
-## 3. Resume/CV File
-
-*   **Resume File:** You will need to provide the actual PDF file to be placed in the `/public` folder. It is currently pointing to a placeholder `/resume.pdf`.
-*   **Downloaded Resume Filename:** The name of the file when downloaded is currently "[Sameh-Moussa-Resume.pdf]".
-
-## 4. Page Content
+## 3. Page Content
 
 *   **Hero Section:**
     *   **Typed Roles/Specialties:** Currently `["Creative Developer", "UI/UX Enthusiast", "Problem Solver"]`.
