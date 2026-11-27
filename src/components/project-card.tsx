@@ -24,7 +24,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           "bg-card/40 backdrop-blur-lg border border-border/20 transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
         )}>
             {projectImage && (
-              <div className="relative aspect-video overflow-hidden border-b border-border/10">
+              <div className="relative aspect-video overflow-hidden border-b border-border/10 h-20 md:h-auto">
                 <Image
                   src={projectImage.imageUrl}
                   alt={project.title}
@@ -34,18 +34,18 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 />
               </div>
             )}
-            <CardHeader className="p-4 md:p-5 flex-grow space-y-2">
-              <Badge variant="secondary" className="w-fit text-[9px] font-bold uppercase tracking-[0.15em] py-0.5">
+            <CardHeader className="p-2 md:p-5 flex-grow space-y-1 md:space-y-2">
+              <Badge variant="secondary" className="w-fit text-[6px] md:text-[9px] font-bold uppercase tracking-[0.15em] py-0 px-1 md:py-0.5 md:px-2">
                 {project.category}
               </Badge>
-              <CardTitle className="font-headline text-xs md:text-sm leading-tight font-bold group-hover:text-primary transition-colors line-clamp-3">
+              <CardTitle className="font-headline text-[9px] md:text-sm leading-tight font-bold group-hover:text-primary transition-colors line-clamp-2 md:line-clamp-3">
                 {project.title}
               </CardTitle>
             </CardHeader>
-            <CardFooter className="mt-auto p-4 md:p-5 pt-0">
-                <div className="flex items-center text-[10px] text-primary group-hover:underline font-bold uppercase tracking-widest">
+            <CardFooter className="mt-auto p-2 md:p-5 pt-0">
+                <div className="flex items-center text-[7px] md:text-[10px] text-primary group-hover:underline font-bold uppercase tracking-widest">
                     Case Study
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-2 h-2 md:w-3.5 md:h-3.5 ml-1 md:ml-1.5 transition-transform group-hover:translate-x-1" />
                 </div>
             </CardFooter>
         </Card>
