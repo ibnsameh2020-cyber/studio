@@ -159,8 +159,8 @@ export default function HeroSection() {
     e.preventDefault();
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Adjusted scroll depth to land on fully revealed content
-      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 2.9);
+      // Land exactly on the fully revealed content after scrub
+      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 3.0);
       window.scrollTo({
         top: targetScroll,
         behavior: 'smooth'
@@ -169,7 +169,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section ref={heroRef} id="hero" className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
+    <section id="hero" ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
       
       {/* Left-Side Vertical Logo Frame */}
       <div className="absolute top-1/2 -translate-y-[25%] left-8 lg:left-16 hidden lg:block z-30">
@@ -283,8 +283,8 @@ export default function HeroSection() {
                                 <Trophy className="w-16 h-16 text-primary drop-shadow-[0_0_10px_rgba(255,191,0,0.6)]" />
                             )}
                         </div>
-                        {/* 2026 Year Badge - Repositioned: Lower and further Right */}
-                        <div className="absolute bottom-8 right-8 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
+                        {/* 2026 Year Badge - Precision Positioned Lower & Further Right */}
+                        <div className="absolute bottom-6 right-6 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
                             2026
                         </div>
                     </div>
