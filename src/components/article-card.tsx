@@ -63,12 +63,21 @@ export default function ArticleCard({ article }: ArticleCardProps) {
           <p className="text-base text-foreground/90 italic leading-relaxed">
             "{renderWithLinks(article.hook)}"
           </p>
-          {/* Truncated Key Insight with professional fade effect */}
-          <div className="relative">
-            <p className="text-base text-foreground font-medium border-l-2 border-primary/30 pl-4 line-clamp-4 overflow-hidden">
-                {renderWithLinks(article.keyInsight)}
-            </p>
-            <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-card via-card/50 to-transparent pointer-events-none"></div>
+          
+          {/* Strategic Insight with high-fidelity text fading effect */}
+          <div className="flex">
+            <div className="w-0.5 bg-primary/30 mr-4 self-stretch shrink-0" />
+            <div 
+              className="flex-grow"
+              style={{
+                maskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)',
+              }}
+            >
+              <p className="text-base text-foreground font-medium line-clamp-4 overflow-hidden leading-relaxed">
+                  {renderWithLinks(article.keyInsight)}
+              </p>
+            </div>
           </div>
         </CardContent>
         <CardFooter className="p-0 pt-6 mt-auto">
