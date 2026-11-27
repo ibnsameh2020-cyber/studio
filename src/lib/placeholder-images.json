@@ -32,9 +32,9 @@
     },
     {
       "id": "project-6",
-      "description": "Government building visual for audit-ready governance project.",
-      "imageUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3Zlcm5tZW50JTIwYnVpbGRpbmd8ZW58MHx8fHwxNzY4NzQwMjc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "government building"
+      "description": "Modern city building visual for audit-ready governance project.",
+      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "imageHint": "city building"
     },
     {
       "id": "article-1",
