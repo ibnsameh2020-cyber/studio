@@ -160,8 +160,8 @@ export default function HeroSection() {
     window.dispatchEvent(new CustomEvent('nav-item-clicked'));
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Offset by 100vh to land deep enough into the first interactive stage
-      const targetScroll = servicesSection.offsetTop + window.innerHeight;
+      // Offset by 150vh to land deep enough into the first interactive stage
+      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 1.5);
       window.scrollTo({
         top: targetScroll,
         behavior: 'smooth'
@@ -289,7 +289,7 @@ export default function HeroSection() {
                             )}
                         </div>
                         {/* Years Overlay - Raised and moved closer */}
-                        <div className="absolute bottom-2 right-2 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
+                        <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
                             2026
                         </div>
                     </div>
