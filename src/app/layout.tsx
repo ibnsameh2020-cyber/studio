@@ -13,7 +13,9 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
-const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
+// Absolute URL for the preview image. We've added a query param to bust stale mobile caches.
+// IMPORTANT: Ensure the source image file size is under 300KB for best WhatsApp mobile compatibility.
+const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png?v=2';
 const siteUrl = 'https://samehinsights.com';
 
 export const metadata: Metadata = {
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
         url: siteImage,
         width: 1200,
         height: 630,
-        alt: 'Sameh Insights Professional Portfolio Preview',
+        alt: siteTitle,
         type: 'image/png',
       },
     ],
@@ -69,6 +71,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+        
+        {/* WhatsApp Mobile Fallback (Microdata) - Crucial for mobile reliability */}
+        <meta itemProp="name" content={siteTitle} />
+        <meta itemProp="description" content={siteDescription} />
+        <meta itemProp="image" content={siteImage} />
+        
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
       </head>
