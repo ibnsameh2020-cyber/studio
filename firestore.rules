@@ -36,6 +36,8 @@ service cloud.firestore {
     match /resources/{resourceId} {
       allow read: if true;
       allow write: if isAdmin();
+      // Allow users to increment download count
+      allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloadCount']);
     }
   }
 }

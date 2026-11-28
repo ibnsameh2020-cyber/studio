@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Trash2, Edit, Upload, ShieldAlert } from "lucide-react";
+import { Loader2, Trash2, Edit, Upload, ShieldAlert, Download } from "lucide-react";
 import { useFirestore } from '@/firebase/provider';
 import { useCollection } from '@/firebase';
 import type { Article, Resource, UserProfile } from '@/lib/types';
@@ -56,6 +56,7 @@ const resourceSchema = z.object({
   content: z.string().min(50, "Full content must be at least 50 characters."),
   tags: z.string().min(3, "Please add at least one tag."),
   imageUrl: z.string().optional(),
+  downloadUrl: z.string().url("Please enter a valid URL.").or(z.literal("")),
   language: z.enum(['ltr', 'rtl']).default('ltr'),
 });
 type ResourceFormValues = z.infer<typeof resourceSchema>;
@@ -125,6 +126,7 @@ export default function AdminPage() {
       content: "",
       tags: "",
       imageUrl: "",
+      downloadUrl: "",
       language: "ltr",
     },
   });
@@ -262,6 +264,7 @@ export default function AdminPage() {
     content: "",
     tags: "",
     imageUrl: "",
+    downloadUrl: "",
     language: 'ltr' as 'ltr' | 'rtl',
   };
 
@@ -278,11 +281,22 @@ export default function AdminPage() {
         const slug = editingResourceId || createSlug(data.title);
         const resourceRef = doc(firestore, "resources", slug);
 
+        // Fetch existing for downloadCount if editing
+        let existingCount = 0;
+        if (editingResourceId) {
+            const snap = await getDoc(resourceRef);
+            if (snap.exists()) {
+                existingCount = snap.data().downloadCount || 0;
+            }
+        }
+
         await setDoc(resourceRef, {
             id: slug,
             title: data.title,
             description: data.description,
             imageUrl: data.imageUrl,
+            downloadUrl: data.downloadUrl,
+            downloadCount: existingCount,
             content: formattedContent,
             tags: data.tags.split(',').map(tag => tag.trim()),
             language: data.language,
@@ -316,6 +330,7 @@ export default function AdminPage() {
       content: resource.content,
       tags: Array.isArray(resource.tags) ? resource.tags.join(', ') : '',
       imageUrl: resource.imageUrl || '',
+      downloadUrl: resource.downloadUrl || '',
       language: resource.language || 'ltr',
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -570,6 +585,23 @@ export default function AdminPage() {
                                 </FormControl>
                                 <FormMessage />
                                 </FormItem>
+                                <FormField
+                                    control={resourceForm.control}
+                                    name="downloadUrl"
+                                    render={({ field }) => (
+                                        <FormItem dir="ltr">
+                                            <FormLabel>Download Link (PDF/Asset URL)</FormLabel>
+                                            <FormControl>
+                                                <div className="flex gap-2">
+                                                    <div className="p-2 bg-primary/10 rounded-md"><Download className="w-5 h-5 text-primary" /></div>
+                                                    <Input placeholder="https://res.cloudinary.com/.../file.pdf" {...field} />
+                                                </div>
+                                            </FormControl>
+                                            <FormDescription>Link to a PDF or professional asset members can download.</FormDescription>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
                             </div>
                             <FormField
                                 control={resourceForm.control}
@@ -630,7 +662,7 @@ export default function AdminPage() {
                                         <CardHeader className="p-0">
                                             <CardTitle className="text-lg font-headline">{resource.title}</CardTitle>
                                             <CardDescription>
-                                                Published on: {formatDate(resource.date)}
+                                                Published on: {formatDate(resource.date)} | Downloads: {resource.downloadCount || 0}
                                             </CardDescription>
                                         </CardHeader>
                                         <CardFooter className="p-0 flex gap-2">

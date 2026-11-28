@@ -48,6 +48,8 @@ export type Resource = {
     date: Timestamp | Date | string;
     tags: string[];
     imageUrl?: string;
+    downloadUrl?: string;
+    downloadCount?: number;
     language?: 'ltr' | 'rtl';
 };
 

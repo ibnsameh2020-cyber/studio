@@ -3,11 +3,16 @@
 
 import type { Resource } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, User } from 'lucide-react';
-import { Timestamp } from 'firebase/firestore';
+import { Calendar, User, Download, ArrowRight, Loader2 } from 'lucide-react';
+import { Timestamp, increment, doc, updateDoc } from 'firebase/firestore';
 import Image from 'next/image';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { cn } from '@/lib/utils';
+import { useCollection, useUser } from '@/firebase';
+import ResourceCard from '@/components/resource-card';
+import { Button } from '@/components/ui/button';
+import { useFirestore } from '@/firebase/provider';
+import Link from 'next/link';
 
 const formatDate = (date: any) => {
   if (!date) return '';
@@ -15,9 +20,36 @@ const formatDate = (date: any) => {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
-
 export default function ResourceDetailsClient({ resource }: { resource: Resource }) {
   const isRTL = resource.language === 'rtl';
+  const firestore = useFirestore();
+  const { user } = useUser();
+  const { data: allResources } = useCollection<Resource>('resources');
+
+  const relatedResources = useMemo(() => {
+    if (!allResources) return [];
+    return allResources
+      .filter(r => r.id !== resource.id)
+      .slice(0, 3);
+  }, [allResources, resource.id]);
+
+  const handleDownload = async () => {
+    if (!firestore || !resource.id) return;
+    
+    // Increment download count in Firestore
+    const resourceRef = doc(firestore, 'resources', resource.id);
+    updateDoc(resourceRef, {
+        downloadCount: increment(1)
+    }).catch(err => console.error("Error updating download count:", err));
+
+    // Open link if available
+    if (resource.downloadUrl) {
+        window.open(resource.downloadUrl, '_blank');
+    } else {
+        // Fallback: Print to PDF logic or just alert
+        window.print();
+    }
+  };
 
   return (
     <div className="relative overflow-hidden">
@@ -29,6 +61,7 @@ export default function ResourceDetailsClient({ resource }: { resource: Resource
             <div className="absolute top-1/4 right-1/3 h-[22rem] w-[22rem] bg-primary/15 rounded-full blur-3xl animate-blob-5"></div>
             <div className="absolute bottom-1/3 left-1/4 h-[28rem] w-[28rem] bg-accent/15 rounded-full blur-3xl animate-blob-6"></div>
         </div>
+        
         <div 
         className={cn(
             "container mx-auto px-4 sm:px-6 lg:px-8 py-24 pt-32 relative",
@@ -36,46 +69,72 @@ export default function ResourceDetailsClient({ resource }: { resource: Resource
         )}
         dir={resource.language || 'ltr'}
         >
-        <div className="max-w-4xl mx-auto">
-            
-            {resource.imageUrl && (
-            <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20">
-                <Image 
-                src={resource.imageUrl}
-                alt={resource.title}
-                fill
-                className="object-cover"
-                priority
-                />
-            </div>
-            )}
+            <div className="max-w-4xl mx-auto">
+                <Link href="/resources" className="inline-flex items-center gap-2 text-primary hover:underline mb-8 no-print">
+                    <ArrowRight className="w-4 h-4 rotate-180" />
+                    Back to Resources
+                </Link>
 
-            <div className="mb-8 text-center">
-                <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4">{resource.title}</h1>
-                <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                        <User className="w-4 h-4" />
-                        <span>Eng. Sameh Moussa</span>
+                {resource.imageUrl && (
+                <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20">
+                    <Image 
+                    src={resource.imageUrl}
+                    alt={resource.title}
+                    fill
+                    className="object-cover"
+                    priority
+                    />
+                </div>
+                )}
+
+                <div className="mb-8 text-center">
+                    <div className="flex flex-wrap justify-center gap-2 mb-4 no-print">
+                        {Array.isArray(resource.tags) && resource.tags.map((tag) => (
+                            <Badge key={tag} variant="secondary">{tag}</Badge>
+                        ))}
                     </div>
-                    <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4" />
-                        <span>Published on {formatDate(resource.date)}</span>
+                    <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4">{resource.title}</h1>
+                    <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-6">
+                        <div className="flex items-center gap-2">
+                            <User className="w-4 h-4" />
+                            <span>Eng. Sameh Moussa</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            <span>{formatDate(resource.date)}</span>
+                        </div>
+                    </div>
+
+                    <div className="flex justify-center items-center gap-4 no-print">
+                        <Button onClick={handleDownload} size="lg" className="group">
+                            <Download className="w-5 h-5 mr-2" />
+                            {resource.downloadUrl ? 'Download PDF' : 'Save as PDF'}
+                        </Button>
+                        {resource.downloadCount !== undefined && (
+                            <div className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                                <Download className="w-4 h-4" />
+                                {resource.downloadCount} downloads
+                            </div>
+                        )}
                     </div>
                 </div>
+
+                <article 
+                    className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-16 border-t border-border/10 pt-12"
+                    dangerouslySetInnerHTML={{ __html: resource.content as string }} 
+                />
+
+                {relatedResources.length > 0 && (
+                    <div className="mt-24 pt-16 border-t border-border/20 no-print">
+                        <h2 className="text-2xl md:text-4xl font-headline font-bold mb-8">Related Resources</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {relatedResources.map((rel) => (
+                                <ResourceCard key={rel.id} resource={rel} />
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
-
-            <article 
-              className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-12"
-              dangerouslySetInnerHTML={{ __html: resource.content as string }} 
-            />
-
-            <div className="flex flex-wrap gap-2" dir="ltr">
-            {Array.isArray(resource.tags) && resource.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">{tag}</Badge>
-            ))}
-            </div>
-
-        </div>
         </div>
     </div>
   );

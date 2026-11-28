@@ -74,6 +74,8 @@
         "date": { "type": "string", "format": "date-time" },
         "tags": { "type": "array", "items": { "type": "string" } },
         "imageUrl": { "type": "string", "format": "uri" },
+        "downloadUrl": { "type": "string", "format": "uri", "description": "Link to the downloadable file (PDF/Asset)." },
+        "downloadCount": { "type": "integer", "description": "Number of times this resource has been downloaded." },
         "language": { "type": "string", "enum": ["ltr", "rtl"] }
       },
       "required": ["id", "title", "description", "content", "author", "date"]
