@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Trash2, Edit, Upload } from "lucide-react";
+import { Loader2, Trash2, Edit, Upload, ShieldAlert } from "lucide-react";
 import { useFirestore } from '@/firebase/provider';
 import { useCollection } from '@/firebase';
 import type { Article, Resource, UserProfile } from '@/lib/types';
@@ -130,23 +130,27 @@ export default function AdminPage() {
   });
 
   const imageUrl = resourceForm.watch("imageUrl");
-  const language = resourceForm.watch("language");
   const resourceTitle = resourceForm.watch("title");
-
-  const insightLanguage = insightForm.watch("language");
   const insightTitle = insightForm.watch("title");
+  const insightLanguage = insightForm.watch("language");
+  const resourceLanguage = resourceForm.watch("language");
 
 
   useEffect(() => {
     if (!loading && !isAdmin) {
+      toast({
+        title: "Access Denied",
+        description: "You do not have permission to access the admin panel.",
+        variant: "destructive",
+      });
       router.push('/');
     }
-  }, [user, loading, isAdmin, router]);
+  }, [loading, isAdmin, router, toast]);
 
   useEffect(() => {
     if (isRTL(resourceTitle)) {
       resourceForm.setValue('language', 'rtl');
-    } else {
+    } else if (resourceTitle) {
       resourceForm.setValue('language', 'ltr');
     }
   }, [resourceTitle, resourceForm]);
@@ -154,7 +158,7 @@ export default function AdminPage() {
   useEffect(() => {
     if (isRTL(insightTitle)) {
         insightForm.setValue('language', 'rtl');
-    } else {
+    } else if (insightTitle) {
         insightForm.setValue('language', 'ltr');
     }
   }, [insightTitle, insightForm]);
@@ -348,16 +352,21 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-        <div className="flex h-screen items-center justify-center">
-            <Loader2 className="h-8 w-8 animate-spin" />
+        <div className="flex h-screen items-center justify-center bg-background">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
         </div>
     );
   }
   
   if (!isAdmin) {
     return (
-        <div className="flex h-screen items-center justify-center">
-            <p>You do not have access to this page.</p>
+        <div className="flex flex-col h-screen items-center justify-center bg-background p-4 text-center">
+            <div className="mb-6 p-6 bg-destructive/10 rounded-full">
+                <ShieldAlert className="w-16 h-16 text-destructive" />
+            </div>
+            <h1 className="text-3xl font-headline font-bold mb-2">Restricted Access</h1>
+            <p className="text-muted-foreground max-w-md">You do not have administrative privileges to view this page. If you believe this is an error, please contact the site owner.</p>
+            <Button className="mt-8" onClick={() => router.push('/')}>Return Home</Button>
         </div>
     );
   }
@@ -454,7 +463,7 @@ export default function AdminPage() {
                         </form>
                     </Form>
                      <div className="space-y-8">
-                        <h2 className="text-2xl md:text-4xl font-headline font-bold">Manage Insights</h2>
+                        <h2 className="text-2xl md:text-4xl font-headline font-bold">Existing Insights</h2>
                         {articlesLoading ? (
                             <div className="flex justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>
                         ) : (
@@ -498,9 +507,9 @@ export default function AdminPage() {
                         onSubmit={resourceForm.handleSubmit(onResourceSubmit)} 
                         className={cn(
                             "space-y-8 bg-card/30 backdrop-blur-sm border border-border/20 rounded-2xl p-8 shadow-xl mb-16",
-                            language === 'rtl' && 'font-arabic'
+                            resourceLanguage === 'rtl' && 'font-arabic'
                         )}
-                        dir={language}
+                        dir={resourceLanguage}
                         >
                             <FormField
                                 control={resourceForm.control}
@@ -573,7 +582,7 @@ export default function AdminPage() {
                                         placeholder="Write the full resource content here." 
                                         rows={15} 
                                         {...field}
-                                        className={cn(language === 'rtl' && 'text-lg')}
+                                        className={cn(resourceLanguage === 'rtl' && 'text-lg')}
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -611,7 +620,7 @@ export default function AdminPage() {
                         </form>
                     </Form>
                     <div className="space-y-8">
-                        <h2 className="text-2xl md:text-4xl font-headline font-bold">Manage Resources</h2>
+                        <h2 className="text-2xl md:text-4xl font-headline font-bold">Existing Resources</h2>
                         {resourcesLoading ? (
                             <div className="flex justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>
                         ) : (
