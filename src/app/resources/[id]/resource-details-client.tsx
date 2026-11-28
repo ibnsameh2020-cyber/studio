@@ -139,7 +139,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                         </div>
                     </div>
 
-                    <div className="flex flex-row flex-wrap items-center justify-center gap-8 no-print">
+                    <div className="flex flex-row flex-wrap items-center justify-between gap-8 no-print">
                         <div className="relative group">
                           <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
                           <Button onClick={handleDownload} size="lg" className="relative group px-12 h-14 text-lg">
@@ -148,7 +148,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                           </Button>
                         </div>
                         
-                        <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-bold uppercase tracking-widest">
+                        <div className="flex flex-wrap items-center gap-4 text-sm font-bold uppercase tracking-widest">
                             <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary border border-primary/20 shadow-sm">
                                 <Download className="w-4 h-4" />
                                 <span>{resource.downloadCount || 0} Successful Downloads</span>
