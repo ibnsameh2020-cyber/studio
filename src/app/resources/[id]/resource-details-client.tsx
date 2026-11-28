@@ -3,12 +3,12 @@
 
 import type { Resource } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, User, Download, ArrowRight, Loader2 } from 'lucide-react';
+import { Calendar, User, Download, ArrowRight, Loader2, FileText } from 'lucide-react';
 import { Timestamp, increment, doc, updateDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import React, { useMemo } from 'react';
 import { cn } from '@/lib/utils';
-import { useCollection, useUser } from '@/firebase';
+import { useCollection, useUser, useDoc } from '@/firebase';
 import ResourceCard from '@/components/resource-card';
 import { Button } from '@/components/ui/button';
 import { useFirestore } from '@/firebase/provider';
@@ -20,10 +20,16 @@ const formatDate = (date: any) => {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
-export default function ResourceDetailsClient({ resource }: { resource: Resource }) {
-  const isRTL = resource.language === 'rtl';
+export default function ResourceDetailsClient({ resource: initialResource }: { resource: Resource }) {
   const firestore = useFirestore();
   const { user } = useUser();
+  
+  // Use live listener for real-time download counts
+  const resourceRef = useMemo(() => firestore ? doc(firestore, 'resources', initialResource.id) : null, [firestore, initialResource.id]);
+  const { data: liveResource } = useDoc<Resource>(resourceRef);
+  
+  const resource = liveResource || initialResource;
+  const isRTL = resource.language === 'rtl';
   const { data: allResources } = useCollection<Resource>('resources');
 
   const relatedResources = useMemo(() => {
@@ -37,23 +43,30 @@ export default function ResourceDetailsClient({ resource }: { resource: Resource
     if (!firestore || !resource.id) return;
     
     // Increment download count in Firestore
-    const resourceRef = doc(firestore, 'resources', resource.id);
-    updateDoc(resourceRef, {
+    const ref = doc(firestore, 'resources', resource.id);
+    updateDoc(ref, {
         downloadCount: increment(1)
     }).catch(err => console.error("Error updating download count:", err));
 
     // Open link if available
     if (resource.downloadUrl) {
-        window.open(resource.downloadUrl, '_blank');
+        const link = document.createElement('a');
+        link.href = resource.downloadUrl;
+        link.target = '_blank';
+        // Suggest a filename if possible
+        link.download = resource.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     } else {
-        // Fallback: Print to PDF logic or just alert
+        // Fallback: Print to PDF logic
         window.print();
     }
   };
 
   return (
     <div className="relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 z-0">
+        <div aria-hidden="true" className="absolute inset-0 z-0 no-print">
             <div className="absolute top-0 left-1/4 h-[30rem] w-[30rem] bg-primary/20 rounded-full blur-3xl animate-blob-2"></div>
             <div className="absolute top-1/2 left-1/2 h-[20rem] w-[20rem] bg-accent/20 rounded-full blur-3xl animate-blob-1"></div>
             <div className="absolute -bottom-1/4 right-1/4 h-[25rem] w-[25rem] bg-primary/10 rounded-full blur-3xl animate-blob-3"></div>
@@ -76,7 +89,7 @@ export default function ResourceDetailsClient({ resource }: { resource: Resource
                 </Link>
 
                 {resource.imageUrl && (
-                <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20">
+                <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20 no-print">
                     <Image 
                     src={resource.imageUrl}
                     alt={resource.title}
@@ -105,17 +118,23 @@ export default function ResourceDetailsClient({ resource }: { resource: Resource
                         </div>
                     </div>
 
-                    <div className="flex justify-center items-center gap-4 no-print">
-                        <Button onClick={handleDownload} size="lg" className="group">
-                            <Download className="w-5 h-5 mr-2" />
-                            {resource.downloadUrl ? 'Download PDF' : 'Save as PDF'}
+                    <div className="flex flex-col items-center gap-4 no-print">
+                        <Button onClick={handleDownload} size="lg" className="group px-8">
+                            <Download className="w-5 h-5 mr-2 transition-transform group-hover:-translate-y-0.5" />
+                            {resource.downloadUrl ? 'Download Resource' : 'Save as PDF'}
                         </Button>
-                        {resource.downloadCount !== undefined && (
-                            <div className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                        <div className="flex items-center gap-4 text-sm font-medium text-muted-foreground">
+                            <div className="flex items-center gap-1.5 px-3 py-1 bg-primary/10 rounded-full text-primary">
                                 <Download className="w-4 h-4" />
-                                {resource.downloadCount} downloads
+                                <span>{resource.downloadCount || 0} Downloads</span>
                             </div>
-                        )}
+                            {resource.downloadUrl && (
+                                <div className="flex items-center gap-1.5">
+                                    <FileText className="w-4 h-4" />
+                                    <span>Professional Asset Attached</span>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
 

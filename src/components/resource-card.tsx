@@ -2,7 +2,7 @@
 import type { Resource } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { ArrowRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar, Download } from 'lucide-react';
 import Link from 'next/link';
 import { Timestamp } from 'firebase/firestore';
 import Image from 'next/image';
@@ -41,9 +41,15 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
             )}
             <div className={cn("flex flex-col flex-grow p-6")}>
               <CardHeader className="p-0">
-                {resource.tags && resource.tags.length > 0 && (
-                  <Badge variant="secondary" className="mb-2 w-fit">{resource.tags[0]}</Badge>
-                )}
+                <div className="flex justify-between items-start mb-2">
+                    {resource.tags && resource.tags.length > 0 ? (
+                        <Badge variant="secondary" className="w-fit">{resource.tags[0]}</Badge>
+                    ) : <div />}
+                    <div className="flex items-center gap-1 text-[10px] font-bold text-primary/70 uppercase tracking-widest">
+                        <Download className="w-3 h-3" />
+                        {resource.downloadCount || 0}
+                    </div>
+                </div>
                 <CardTitle className="font-headline text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary-foreground">
                   {resource.title}
                 </CardTitle>
