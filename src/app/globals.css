@@ -79,18 +79,81 @@
 }
 
 @media print {
-  .no-print {
+  /* Hide all interactive and decorative UI elements */
+  .no-print,
+  header,
+  footer,
+  [role="dialog"],
+  [aria-hidden="true"],
+  button,
+  .fixed,
+  .absolute-blobs {
     display: none !important;
   }
   
-  body {
+  /* Force a clean white background and black text for the document */
+  html, body {
     background: white !important;
+    color: black !important;
+    height: auto !important;
+    font-size: 12pt !important;
+  }
+
+  /* Reset all container dimensions for a flat paper layout */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Fix for inverted colors in dark mode theme */
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Maintain brand primary color where appropriate but ensure readability */
+  h1, h2, h3, .text-primary {
+    color: hsl(39, 95%, 40%) !important; /* Slightly darker gold for ink contrast */
+  }
+
+  /* Specific typography fixes for Tailwind Prose in print */
+  .prose, .prose-lg {
+    max-width: none !important;
     color: black !important;
   }
 
-  .prose {
-    max-width: none !important;
+  .prose h2, .prose h3 {
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
     color: black !important;
+    border-bottom: 1pt solid #eee !important;
+    padding-bottom: 0.2em !important;
+  }
+
+  /* Remove padding meant for fixed headers */
+  .py-24, .pt-32, .pt-40 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Images in print */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 4pt !important;
+  }
+
+  /* Page break control */
+  article {
+    page-break-before: auto;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
   }
 }
 

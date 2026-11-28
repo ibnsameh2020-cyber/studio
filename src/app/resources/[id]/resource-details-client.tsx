@@ -2,7 +2,7 @@
 
 import type { Resource } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, User, Download, ArrowRight, FileText, Share2 } from 'lucide-react';
+import { Calendar, User, Download, ArrowRight, FileText } from 'lucide-react';
 import { Timestamp, increment, doc, updateDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import React, { useMemo } from 'react';
@@ -79,7 +79,8 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
   };
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-hidden bg-background print:bg-white">
+        {/* Background Blobs - Explicitly hidden on print */}
         <div aria-hidden="true" className="absolute inset-0 z-0 no-print">
             <div className="absolute top-0 left-1/4 h-[30rem] w-[30rem] bg-primary/20 rounded-full blur-3xl animate-blob-2"></div>
             <div className="absolute top-1/2 left-1/2 h-[20rem] w-[20rem] bg-accent/20 rounded-full blur-3xl animate-blob-1"></div>
@@ -91,7 +92,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
         
         <div 
         className={cn(
-            "container mx-auto px-4 sm:px-6 lg:px-8 py-24 pt-32 relative",
+            "container mx-auto px-4 sm:px-6 lg:px-8 py-24 pt-32 relative print:pt-4 print:py-0",
             isRTL && "font-arabic"
         )}
         dir={resource.language || 'ltr'}
@@ -103,7 +104,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                 </Link>
 
                 {resource.imageUrl && (
-                <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20 no-print">
+                <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg border border-border/20 print:shadow-none print:border-0">
                     <Image 
                     src={resource.imageUrl}
                     alt={resource.title}
@@ -114,20 +115,26 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                 </div>
                 )}
 
-                <div className="mb-12 text-center">
+                <div className="mb-12 text-center print:mb-8 print:text-left">
                     <div className="flex flex-wrap justify-center gap-2 mb-4 no-print">
                         {Array.isArray(resource.tags) && resource.tags.map((tag) => (
                             <Badge key={tag} variant="secondary">{tag}</Badge>
                         ))}
                     </div>
-                    <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4">{resource.title}</h1>
-                    <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-10">
+                    
+                    {/* Brand Signature for Print */}
+                    <div className="hidden print:block mb-4">
+                        <p className="text-primary font-bold text-sm tracking-[0.3em] uppercase">Sameh Insights</p>
+                    </div>
+
+                    <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4 print:text-black print:text-4xl">{resource.title}</h1>
+                    <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-10 print:justify-start print:mb-6 print:text-black">
                         <div className="flex items-center gap-2">
-                            <User className="w-4 h-4" />
+                            <User className="w-4 h-4 print:hidden" />
                             <span>Eng. Sameh Moussa</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4" />
+                            <Calendar className="w-4 h-4 print:hidden" />
                             <span>{formatDate(resource.date)}</span>
                         </div>
                     </div>
@@ -157,7 +164,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                 </div>
 
                 <article 
-                    className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-24 border-t border-border/10 pt-12"
+                    className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-24 border-t border-border/10 pt-12 print:border-t-0 print:pt-4 print:text-black print:mb-12"
                     dangerouslySetInnerHTML={{ __html: resource.content as string }} 
                 />
 
