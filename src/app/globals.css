@@ -78,6 +78,22 @@
   }
 }
 
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .prose {
+    max-width: none !important;
+    color: black !important;
+  }
+}
+
 /* Animations for item sequences */
 @keyframes progress-bar {
   0% { width: 0%; }

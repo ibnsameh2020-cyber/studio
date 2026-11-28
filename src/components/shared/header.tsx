@@ -134,7 +134,7 @@ export default function Header() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 pt-4'
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 pt-4 no-print'
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-start justify-center">
@@ -142,14 +142,12 @@ export default function Header() {
                 <Link href="/" className="flex items-center gap-2 text-lg font-headline shrink-0">
                     <Lightbulb className="w-6 h-6 text-primary" />
                     <span className="hidden sm:inline-block font-bold">Sameh insights</span>
-                    {/* Perfected Mobile Stack: Matching Weight and Font */}
                     <div className="sm:hidden flex flex-col leading-[0.85] items-start font-headline font-bold text-foreground">
                         <span>Sameh</span>
                         <span>insights</span>
                     </div>
                 </Link>
                 
-                {/* Center Section Display - Desktop Only */}
                 <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-2 pointer-events-none transition-all duration-500 overflow-hidden max-w-[50%]">
                   {currentSection ? (
                     <div className="flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-500">

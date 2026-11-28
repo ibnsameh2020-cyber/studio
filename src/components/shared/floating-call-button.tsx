@@ -52,7 +52,7 @@ export default function FloatingCallButton() {
         <DialogTrigger asChild>
             <Button
               className={cn(
-                "group fixed bottom-6 left-6 z-50 flex items-center justify-center overflow-hidden whitespace-nowrap shadow-lg rounded-full transition-all duration-300 ease-in-out",
+                "group fixed bottom-6 left-6 z-50 flex items-center justify-center overflow-hidden whitespace-nowrap shadow-lg rounded-full transition-all duration-300 ease-in-out no-print",
                 "h-11 w-11 hover:w-32",
                 "bg-primary/70 text-primary-foreground", // 30% transparent
                 "hover:bg-primary/90",
