@@ -139,7 +139,7 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                         </div>
                     </div>
 
-                    <div className="flex flex-col items-center gap-6 no-print">
+                    <div className="flex flex-row flex-wrap items-center justify-center gap-8 no-print">
                         <div className="relative group">
                           <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
                           <Button onClick={handleDownload} size="lg" className="relative group px-12 h-14 text-lg">
