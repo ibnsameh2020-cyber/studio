@@ -21,10 +21,11 @@ export async function getDocumentsServer(collection: string) {
       const result: any = { id: doc.name.split('/').pop() };
       
       for (const key in fields) {
-        if (fields[key].stringValue) result[key] = fields[key].stringValue;
-        else if (fields[key].timestampValue) result[key] = fields[key].timestampValue;
+        if (fields[key].stringValue !== undefined) result[key] = fields[key].stringValue;
+        else if (fields[key].timestampValue !== undefined) result[key] = fields[key].timestampValue;
+        else if (fields[key].integerValue !== undefined) result[key] = parseInt(fields[key].integerValue, 10);
         else if (fields[key].arrayValue) {
-          result[key] = fields[key].arrayValue.values?.map((v: any) => v.stringValue) || [];
+          result[key] = fields[key].arrayValue.values?.map((v: any) => v.stringValue || v.timestampValue || v.integerValue) || [];
         }
         else if (fields[key].booleanValue !== undefined) result[key] = fields[key].booleanValue;
       }
@@ -49,10 +50,11 @@ export async function getDocumentServer(collection: string, id: string) {
     const result: any = { id: doc.name.split('/').pop() };
     
     for (const key in fields) {
-      if (fields[key].stringValue) result[key] = fields[key].stringValue;
-      else if (fields[key].timestampValue) result[key] = fields[key].timestampValue;
+      if (fields[key].stringValue !== undefined) result[key] = fields[key].stringValue;
+      else if (fields[key].timestampValue !== undefined) result[key] = fields[key].timestampValue;
+      else if (fields[key].integerValue !== undefined) result[key] = parseInt(fields[key].integerValue, 10);
       else if (fields[key].arrayValue) {
-        result[key] = fields[key].arrayValue.values?.map((v: any) => v.stringValue) || [];
+        result[key] = fields[key].arrayValue.values?.map((v: any) => v.stringValue || v.timestampValue || v.integerValue) || [];
       }
       else if (fields[key].booleanValue !== undefined) result[key] = fields[key].booleanValue;
     }

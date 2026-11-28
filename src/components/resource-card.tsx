@@ -1,4 +1,3 @@
-
 import type { Resource } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -37,6 +36,10 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
+                <div className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold text-primary flex items-center gap-1 border border-primary/20">
+                    <Download className="w-3 h-3" />
+                    {resource.downloadCount || 0}
+                </div>
               </div>
             )}
             <div className={cn("flex flex-col flex-grow p-6")}>
@@ -45,10 +48,12 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
                     {resource.tags && resource.tags.length > 0 ? (
                         <Badge variant="secondary" className="w-fit">{resource.tags[0]}</Badge>
                     ) : <div />}
-                    <div className="flex items-center gap-1 text-[10px] font-bold text-primary/70 uppercase tracking-widest">
-                        <Download className="w-3 h-3" />
-                        {resource.downloadCount || 0}
-                    </div>
+                    {!resource.imageUrl && (
+                        <div className="flex items-center gap-1 text-[10px] font-bold text-primary/70 uppercase tracking-widest">
+                            <Download className="w-3 h-3" />
+                            {resource.downloadCount || 0}
+                        </div>
+                    )}
                 </div>
                 <CardTitle className="font-headline text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary-foreground">
                   {resource.title}
@@ -65,7 +70,7 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
                       </div>
                   </div>
                   <div className="flex items-center text-sm text-primary group-hover:underline">
-                      Read more
+                      View Resource
                       <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
                   </div>
               </CardFooter>

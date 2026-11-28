@@ -1,9 +1,8 @@
-
 "use client";
 
 import type { Resource } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, User, Download, ArrowRight, Loader2, FileText } from 'lucide-react';
+import { Calendar, User, Download, ArrowRight, FileText, Share2 } from 'lucide-react';
 import { Timestamp, increment, doc, updateDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import React, { useMemo } from 'react';
@@ -13,6 +12,8 @@ import ResourceCard from '@/components/resource-card';
 import { Button } from '@/components/ui/button';
 import { useFirestore } from '@/firebase/provider';
 import Link from 'next/link';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 const formatDate = (date: any) => {
   if (!date) return '';
@@ -39,27 +40,40 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
       .slice(0, 3);
   }, [allResources, resource.id]);
 
-  const handleDownload = async () => {
+  const handleDownload = () => {
     if (!firestore || !resource.id) return;
     
-    // Increment download count in Firestore
+    // Increment download count in Firestore (non-blocking)
     const ref = doc(firestore, 'resources', resource.id);
     updateDoc(ref, {
         downloadCount: increment(1)
-    }).catch(err => console.error("Error updating download count:", err));
+    }).catch(async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: ref.path,
+        operation: 'update',
+        requestResourceData: { downloadCount: (resource.downloadCount || 0) + 1 },
+      } satisfies SecurityRuleContext);
+      errorEmitter.emit('permission-error', permissionError);
+    });
 
-    // Open link if available
+    // Explicit download logic
     if (resource.downloadUrl) {
+        let finalUrl = resource.downloadUrl;
+        
+        // Force download for Cloudinary URLs
+        if (finalUrl.includes('res.cloudinary.com')) {
+          finalUrl = finalUrl.replace('/upload/', '/upload/fl_attachment/');
+        }
+
         const link = document.createElement('a');
-        link.href = resource.downloadUrl;
+        link.href = finalUrl;
         link.target = '_blank';
-        // Suggest a filename if possible
-        link.download = resource.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        link.setAttribute('download', resource.title.replace(/[^a-z0-9]/gi, '_').toLowerCase());
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
     } else {
-        // Fallback: Print to PDF logic
+        // Fallback: Print to PDF logic if no URL provided
         window.print();
     }
   };
@@ -100,14 +114,14 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                 </div>
                 )}
 
-                <div className="mb-8 text-center">
+                <div className="mb-12 text-center">
                     <div className="flex flex-wrap justify-center gap-2 mb-4 no-print">
                         {Array.isArray(resource.tags) && resource.tags.map((tag) => (
                             <Badge key={tag} variant="secondary">{tag}</Badge>
                         ))}
                     </div>
                     <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4">{resource.title}</h1>
-                    <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-6">
+                    <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-10">
                         <div className="flex items-center gap-2">
                             <User className="w-4 h-4" />
                             <span>Eng. Sameh Moussa</span>
@@ -118,20 +132,24 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                         </div>
                     </div>
 
-                    <div className="flex flex-col items-center gap-4 no-print">
-                        <Button onClick={handleDownload} size="lg" className="group px-8">
-                            <Download className="w-5 h-5 mr-2 transition-transform group-hover:-translate-y-0.5" />
-                            {resource.downloadUrl ? 'Download Resource' : 'Save as PDF'}
-                        </Button>
-                        <div className="flex items-center gap-4 text-sm font-medium text-muted-foreground">
-                            <div className="flex items-center gap-1.5 px-3 py-1 bg-primary/10 rounded-full text-primary">
+                    <div className="flex flex-col items-center gap-6 no-print">
+                        <div className="relative group">
+                          <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                          <Button onClick={handleDownload} size="lg" className="relative group px-12 h-14 text-lg">
+                              <Download className="w-5 h-5 mr-3 transition-transform group-hover:-translate-y-1" />
+                              {resource.downloadUrl ? 'Download Resource' : 'Save as PDF'}
+                          </Button>
+                        </div>
+                        
+                        <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-bold uppercase tracking-widest">
+                            <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary border border-primary/20 shadow-sm">
                                 <Download className="w-4 h-4" />
-                                <span>{resource.downloadCount || 0} Downloads</span>
+                                <span>{resource.downloadCount || 0} Successful Downloads</span>
                             </div>
                             {resource.downloadUrl && (
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-full text-accent border border-accent/20">
                                     <FileText className="w-4 h-4" />
-                                    <span>Professional Asset Attached</span>
+                                    <span>Professional Asset Available</span>
                                 </div>
                             )}
                         </div>
@@ -139,13 +157,13 @@ export default function ResourceDetailsClient({ resource: initialResource }: { r
                 </div>
 
                 <article 
-                    className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-16 border-t border-border/10 pt-12"
+                    className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 mb-24 border-t border-border/10 pt-12"
                     dangerouslySetInnerHTML={{ __html: resource.content as string }} 
                 />
 
                 {relatedResources.length > 0 && (
                     <div className="mt-24 pt-16 border-t border-border/20 no-print">
-                        <h2 className="text-2xl md:text-4xl font-headline font-bold mb-8">Related Resources</h2>
+                        <h2 className="text-2xl md:text-4xl font-headline font-bold mb-8">More Strategic Resources</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {relatedResources.map((rel) => (
                                 <ResourceCard key={rel.id} resource={rel} />

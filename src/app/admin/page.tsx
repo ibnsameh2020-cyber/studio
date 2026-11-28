@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useUser } from '@/firebase';
@@ -7,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { serverTimestamp, doc, setDoc, deleteDoc, Timestamp, collection, getDocs, updateDoc, getDoc } from 'firebase/firestore';
+import { serverTimestamp, doc, setDoc, deleteDoc, Timestamp, getDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import { CldUploadWidget } from 'next-cloudinary';
 import { cn } from '@/lib/utils';
@@ -295,7 +294,7 @@ export default function AdminPage() {
             title: data.title,
             description: data.description,
             imageUrl: data.imageUrl,
-            downloadUrl: data.downloadUrl,
+            downloadUrl: data.downloadUrl || "",
             downloadCount: existingCount,
             content: formattedContent,
             tags: data.tags.split(',').map(tag => tag.trim()),
