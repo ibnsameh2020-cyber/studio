@@ -14,7 +14,8 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
-const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
+// Added cache-buster ?v=wa to force WhatsApp to fetch the latest version
+const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png?v=wa';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
