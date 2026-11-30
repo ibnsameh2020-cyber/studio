@@ -23,7 +23,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       url: `https://samehinsights.com/resources/${id}`,
       publishedTime: resource.date,
-      images: resource.imageUrl ? [{ url: resource.imageUrl }] : undefined,
     },
   };
 }

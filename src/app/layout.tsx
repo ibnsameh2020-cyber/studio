@@ -14,8 +14,6 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
-// Added cache-buster ?v=wa to force WhatsApp to fetch the latest version
-const siteImage = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png?v=wa';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,21 +35,12 @@ export const metadata: Metadata = {
     siteName: 'Sameh Insights',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: siteImage,
-        width: 1200,
-        height: 630,
-        alt: siteTitle,
-      },
-    ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: siteTitle,
     description: siteDescription,
     creator: '@SamehInsights',
-    images: [siteImage],
   },
   icons: {
     icon: '/favicon.ico',
@@ -73,7 +62,6 @@ export default function RootLayout({
         {/* WhatsApp Mobile Fallback (Microdata) */}
         <meta itemProp="name" content={siteTitle} />
         <meta itemProp="description" content={siteDescription} />
-        <meta itemProp="image" content={siteImage} />
         
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
