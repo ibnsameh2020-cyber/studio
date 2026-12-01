@@ -16,8 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = article.headline || article.title;
   const description = article.hook || article.keyInsight;
-  // Updated to JPG as per user request
-  const ogImageUrl = '/samehinsights_og.jpg';
+  const ogImageUrl = '/samehinsights-og.jpg';
 
   return {
     title,

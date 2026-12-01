@@ -14,8 +14,7 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
-// Updated to JPG as per user request
-const ogImageUrl = '/samehinsights_og.jpg';
+const ogImageUrl = '/samehinsights-og.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

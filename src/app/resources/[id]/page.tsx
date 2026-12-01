@@ -14,8 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!resource) return { title: 'Resource Not Found' };
 
-  // Updated to JPG as per user request
-  const ogImageUrl = '/samehinsights_og.jpg';
+  const ogImageUrl = '/samehinsights-og.jpg';
 
   return {
     title: resource.title,
