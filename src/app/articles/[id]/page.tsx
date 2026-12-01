@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = article.headline || article.title;
   const description = article.hook || article.keyInsight;
+  const ogImageUrl = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
 
   return {
     title,
@@ -27,7 +28,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `https://samehinsights.com/articles/${id}`,
       publishedTime: article.date,
       authors: ['Eng. Sameh Moussa'],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+        }
+      ],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImageUrl],
+    }
   };
 }
 

@@ -14,6 +14,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!resource) return { title: 'Resource Not Found' };
 
+  const ogImageUrl = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
+
   return {
     title: resource.title,
     description: resource.description,
@@ -23,7 +25,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       url: `https://samehinsights.com/resources/${id}`,
       publishedTime: resource.date,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+        }
+      ],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: resource.title,
+      description: resource.description,
+      images: [ogImageUrl],
+    }
   };
 }
 
