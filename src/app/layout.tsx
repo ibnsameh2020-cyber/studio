@@ -14,7 +14,7 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
-// Use the specific local image name provided by the user
+// Use the specific local image name provided by the user (URL encoded for spaces/chars)
 const ogImageUrl = '/samehinsights_og_1200x630%20(1).png';
 
 export const metadata: Metadata = {
