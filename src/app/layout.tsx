@@ -14,7 +14,7 @@ import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data
 const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
-const ogImageUrl = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
+const ogImageUrl = '/og-image.png';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -69,8 +69,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
         
-        {/* WhatsApp Mobile Fallback */}
-        <meta property="og:image" content={ogImageUrl} />
+        {/* WhatsApp Mobile Fallback - Uses Absolute URL for reliability */}
+        <meta property="og:image" content={`${siteUrl}/og-image.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         

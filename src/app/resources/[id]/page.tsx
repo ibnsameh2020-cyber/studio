@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!resource) return { title: 'Resource Not Found' };
 
-  const ogImageUrl = 'https://i.ibb.co/BK4DtBc5/Untitled-design-4.png';
+  const ogImageUrl = '/og-image.png';
 
   return {
     title: resource.title,
