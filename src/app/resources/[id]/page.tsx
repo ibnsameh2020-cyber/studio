@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!resource) return { title: 'Resource Not Found' };
 
-  const ogImageUrl = '/samehinsights-og.jpg';
+  const siteUrl = 'https://samehinsights.com';
+  const ogImageUrl = `${siteUrl}/samehinsights-og.jpg`;
 
   return {
     title: resource.title,

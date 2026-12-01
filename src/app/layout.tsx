@@ -15,6 +15,7 @@ const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance
 const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
 const siteUrl = 'https://samehinsights.com';
 const ogImageUrl = '/samehinsights-og.jpg';
+const absoluteOgImageUrl = `${siteUrl}${ogImageUrl}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: ogImageUrl,
+        url: absoluteOgImageUrl,
         width: 1200,
         height: 630,
         alt: 'Sameh Insights Branding',
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     creator: '@SamehInsights',
-    images: [ogImageUrl],
+    images: [absoluteOgImageUrl],
   },
   icons: {
     icon: '/favicon.ico',
@@ -69,8 +70,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
         
-        {/* WhatsApp Mobile Fallback - Uses Absolute URL for reliability */}
-        <meta property="og:image" content={`${siteUrl}${ogImageUrl}`} />
+        {/* WhatsApp Mobile Fallback - Strict Requirement Tags */}
+        <meta property="og:image" content={absoluteOgImageUrl} />
+        <meta property="og:image:secure_url" content={absoluteOgImageUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         
