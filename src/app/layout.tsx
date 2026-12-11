@@ -80,7 +80,7 @@ export default function RootLayout({
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
       </head>
-      <body className={cn("font-body antialiased overflow-x-hidden")}>
+      <body className={cn("font-body antialiased overflow-x-hidden")} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
