@@ -21,7 +21,7 @@ export function useUser() {
         setIsAnonymous(user.isAnonymous);
         
         // 1. Check Hardcoded Emails
-        const ADMIN_EMAILS = ["ibn.sameh.2020@gmail.com", "same7moussa@gmail.com"];
+        const ADMIN_EMAILS = ["ibn.sameh.2020@gmail.com", "same7mousa@gmail.com"];
         let adminStatus = !!(user.email && ADMIN_EMAILS.includes(user.email));
         
         // 2. Check Firestore roles_admin collection if not already confirmed
