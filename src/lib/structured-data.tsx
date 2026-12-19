@@ -13,7 +13,7 @@ export function StructuredData({ data }: { data: Record<string, any> }) {
 export const BASE_PERSON = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Eng. Sameh Moussa',
+  name: 'Sameh Moussa',
   jobTitle: 'Strategic Digital PMO & Portfolio Governance Consultant',
   url: 'https://samehinsights.com',
   sameAs: [
@@ -21,14 +21,14 @@ export const BASE_PERSON = {
     'https://twitter.com/SamehInsights',
     'https://t.me/SAMEH_INSIGHTS'
   ],
-  description: 'Executive EPMO consultant and AI governance expert with 20+ years of experience leading multi-million dollar digital transformation programs in the GCC.',
-  knowsAbout: ['EPMO', 'AI Governance', 'Vision 2030', 'SDAIA', 'Digital Transformation'],
+  description: 'Sameh Moussa is an Executive EPMO consultant and AI governance expert with 20+ years of experience leading multi-million dollar digital transformation programs in the GCC.',
+  knowsAbout: ['EPMO', 'AI Governance', 'Vision 2030', 'SDAIA', 'Digital Transformation', 'Strategic Planning', 'Cost Efficiency'],
 };
 
 export const BASE_WEBSITE = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Sameh Insights',
+  name: 'Sameh Moussa | Strategic Insights',
   url: 'https://samehinsights.com',
   publisher: BASE_PERSON,
 };

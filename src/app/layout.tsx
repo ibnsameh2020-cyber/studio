@@ -13,7 +13,7 @@ import SmoothScroll from '@/components/shared/smooth-scroll';
 import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data';
 
 const siteTitle = 'Sameh Moussa | EPMO, Digital Transformation & AI Governance';
-const siteDescription = 'Executive EPMO, Stage-Gate portfolio governance, EXPRO cost efficiency, and SDAIA AI governance frameworks by Sameh Moussa for Saudi Arabia & the GCC.';
+const siteDescription = 'Professional portfolio of Sameh Moussa. Executive EPMO, Stage-Gate portfolio governance, EXPRO cost efficiency, and SDAIA AI governance frameworks for Saudi Arabia & the GCC.';
 const siteUrl = 'https://samehinsights.com';
 const ogImageUrl = '/samehinsights-og.jpg';
 const absoluteOgImageUrl = `${siteUrl}${ogImageUrl}`;
@@ -28,20 +28,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: `%s | Sameh Insights`,
+    template: `%s | Sameh Moussa`,
   },
   description: siteDescription,
-  keywords: ['Sameh Moussa', 'Strategic PMO', 'EPMO Saudi Arabia', 'Digital Transformation GCC', 'SDAIA AI Governance', 'Vision 2030 Consultant'],
+  keywords: ['Sameh Moussa', 'Sameh Moussa PMO', 'Sameh Moussa AI Governance', 'Strategic PMO', 'EPMO Saudi Arabia', 'Digital Transformation GCC', 'SDAIA AI Governance', 'Vision 2030 Consultant'],
   alternates: {
     canonical: '/',
   },
-  authors: [{ name: 'Eng. Sameh Moussa' }],
-  creator: 'Eng. Sameh Moussa',
+  authors: [{ name: 'Sameh Moussa' }],
+  creator: 'Sameh Moussa',
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: 'Sameh Insights',
+    siteName: 'Sameh Moussa Insights',
     locale: 'en_US',
     type: 'website',
     images: [

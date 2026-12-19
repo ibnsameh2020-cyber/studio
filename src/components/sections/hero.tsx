@@ -130,6 +130,12 @@ export default function HeroSection() {
   return (
     <section id="hero" ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
       
+      {/* Hidden SEO-only anchor for authority attribution */}
+      <div className="sr-only">
+        <h1>Sameh Moussa Professional Portfolio</h1>
+        <p>Expert in Strategic EPMO, Digital Transformation, and AI Governance.</p>
+      </div>
+
       <div className="absolute top-1/2 -translate-y-[25%] left-8 lg:left-16 hidden lg:block z-30">
         <div className="h-[380px] w-64 bg-black/40 backdrop-blur-xl border border-primary/20 rounded-2xl shadow-2xl overflow-hidden relative flex flex-col">
             <div className="pt-6 pb-4 px-4 text-center bg-black/40 backdrop-blur-md z-20 border-b border-white/5">
@@ -150,12 +156,12 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center flex-grow justify-center lg:max-w-4xl">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-headline font-bold mb-4 text-[#FAF6EE]">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-headline font-bold mb-4 text-[#FAF6EE]">
           Strategy is Vision.<br />
           <span className="text-[#E8C15A]">Execution is Reality.</span>
-        </h1>
+        </h2>
         <p className="text-xl sm:text-2xl md:text-4xl text-[#FAF6EE]/90 font-headline mb-4">
-            I Bridge the Gap.
+            Sameh Moussa Bridges the Gap.
         </p>
         
         <div className="w-full">
