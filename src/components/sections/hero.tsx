@@ -157,15 +157,6 @@ export default function HeroSection() {
         <p className="text-xl sm:text-2xl md:text-4xl text-[#FAF6EE]/90 font-headline mb-4">
             I Bridge the Gap.
         </p>
-
-        {/* Current Role Indicator */}
-        <div className="mb-12 flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-2 rounded-full text-[10px] md:text-xs font-bold text-primary uppercase tracking-[0.2em] animate-fade-in-up">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            Currently: Strategic Planning @ Saudi Irrigation Organization
-        </div>
         
         <div className="w-full">
             <SwitchingHeroText />
