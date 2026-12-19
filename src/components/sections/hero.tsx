@@ -203,14 +203,35 @@ export default function HeroSection() {
                     <div className="text-center space-y-1.5">
                         <p className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">IPM Global Author</p>
                         <h3 className="text-sm font-headline font-bold text-foreground leading-tight">Institute of Project Management</h3>
+                        <p className="text-[10px] text-muted-foreground italic leading-tight">&quot;The Algorithmic PMO&quot;</p>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-primary/10 w-full flex items-center justify-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest">Verify <ExternalLink className="w-3.5 h-3.5" /></div>
+                    <div className="mt-5 pt-4 border-t border-primary/10 w-full flex items-center justify-center gap-2 text-[10px] text-primary font-bold uppercase tracking-[0.2em]">VERIFY CREDENTIAL <ExternalLink className="w-3.5 h-3.5" /></div>
                 </div>
             </DialogTrigger>
             <DialogContent className="p-0 border-0 w-[95vw] h-[90vh] max-w-6xl bg-background/95 backdrop-blur-xl">
                 <iframe src="https://hub.instituteprojectmanagement.com/ipm-author-2026/same7mousa/" className="w-full h-full rounded-lg" title="IPM Profile"></iframe>
             </DialogContent>
         </Dialog>
+
+        {/* My Current Role Card */}
+        <div className="relative bg-card/80 backdrop-blur-2xl border border-primary/40 rounded-2xl shadow-[0_0_50px_rgba(255,191,0,0.15)] overflow-hidden transition-all duration-500 hover:shadow-primary/30 hover:border-primary/80 hover:-translate-y-2 flex flex-col">
+            <div className="bg-[#E8C15A] py-3 text-center">
+                <h3 className="text-sm font-headline font-bold text-black uppercase tracking-widest">My Current Role</h3>
+            </div>
+            <div className="p-6 flex flex-col items-center text-center space-y-4">
+                <p className="text-[11px] font-medium text-foreground/90 leading-relaxed">
+                    Strategic Planning & Cost Efficiency Consultant
+                </p>
+                <div className="text-primary font-bold text-sm">.</div>
+                <p className="text-[11px] font-medium text-foreground/90 leading-relaxed">
+                    Driving Efficiency in Major Government Portfolios
+                </p>
+                <div className="text-primary font-bold text-sm">.</div>
+                <p className="text-[11px] font-medium text-foreground/90 leading-relaxed">
+                    Digital Transformation & Governance
+                </p>
+            </div>
+        </div>
       </div>
 
     </section>
