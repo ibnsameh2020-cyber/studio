@@ -1,4 +1,5 @@
-import type {Metadata} from 'next';
+
+import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,11 +12,17 @@ import FloatingCallButton from '@/components/shared/floating-call-button';
 import SmoothScroll from '@/components/shared/smooth-scroll';
 import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data';
 
-const siteTitle = 'Sameh Insights | Strategic Digital PMO & Portfolio Governance';
-const siteDescription = 'Bridging the Gap Between Strategy and Execution with AI-Driven Insight. Professional portfolio of Eng. Sameh Moussa.';
+const siteTitle = 'Sameh Moussa | EPMO, Digital Transformation & AI Governance';
+const siteDescription = 'Executive EPMO, Stage-Gate portfolio governance, EXPRO cost efficiency, and SDAIA AI governance frameworks by Sameh Moussa for Saudi Arabia & the GCC.';
 const siteUrl = 'https://samehinsights.com';
 const ogImageUrl = '/samehinsights-og.jpg';
 const absoluteOgImageUrl = `${siteUrl}${ogImageUrl}`;
+
+export const viewport: Viewport = {
+  themeColor: '#B68D40',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,9 +31,9 @@ export const metadata: Metadata = {
     template: `%s | Sameh Insights`,
   },
   description: siteDescription,
-  keywords: ['Sameh Moussa', 'Strategic PMO', 'Digital Transformation', 'AI Governance', 'Governance', 'Healthcare IT', 'Saudi Arabia', 'Vision 2030'],
+  keywords: ['Sameh Moussa', 'Strategic PMO', 'EPMO Saudi Arabia', 'Digital Transformation GCC', 'SDAIA AI Governance', 'Vision 2030 Consultant'],
   alternates: {
-    canonical: siteUrl,
+    canonical: '/',
   },
   authors: [{ name: 'Eng. Sameh Moussa' }],
   creator: 'Eng. Sameh Moussa',
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
         url: absoluteOgImageUrl,
         width: 1200,
         height: 630,
-        alt: 'Sameh Insights Branding',
+        alt: 'Sameh Moussa Strategic Insights',
       },
     ],
   },
@@ -50,11 +57,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    creator: '@SamehInsights',
     images: [absoluteOgImageUrl],
-  },
-  icons: {
-    icon: '/favicon.ico',
   },
 };
 
@@ -70,17 +73,35 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
         
-        {/* WhatsApp Mobile Fallback - Strict Requirement Tags */}
+        {/* WhatsApp & Search Engine Hard Fallbacks */}
         <meta property="og:image" content={absoluteOgImageUrl} />
         <meta property="og:image:secure_url" content={absoluteOgImageUrl} />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         
+        {/* Analytics Slot */}
+        {process.env.NEXT_PUBLIC_GA_ID && (
+           <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}></script>
+        )}
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <script dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+            `
+          }} />
+        )}
+        
         <StructuredData data={BASE_PERSON} />
         <StructuredData data={BASE_WEBSITE} />
       </head>
       <body className={cn("font-body antialiased overflow-x-hidden")} suppressHydrationWarning>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:p-4">
+          Skip to content
+        </a>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -90,7 +111,7 @@ export default function RootLayout({
           <FirebaseClientProvider>
             <SmoothScroll>
               <Header />
-              <main className="relative">
+              <main id="main-content" className="relative">
                 <div className="fixed inset-0 bg-background/90 z-[-1]"></div>
                 {children}
               </main>

@@ -1,3 +1,4 @@
+
 /**
  * @fileOverview Server-side Firestore fetcher using REST API for SEO and Metadata.
  */
@@ -7,8 +8,8 @@ const BASE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/dat
 
 export async function getDocumentsServer(collection: string) {
   try {
-    const res = await fetch(`${BASE_URL}/${collection}`, {
-      next: { revalidate: 3600 }, // Cache for 1 hour
+    const res = await fetch(`${BASE_URL}/${collection}?mask.fieldPaths=date&orderBy=date desc`, {
+      next: { revalidate: 3600 }, // Cache for 1 hour (ISR)
     });
     
     if (!res.ok) return [];

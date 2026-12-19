@@ -5,6 +5,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const renderWithLinks = (text: string) => {
   if (!text) return text;
@@ -19,71 +20,51 @@ const renderWithLinks = (text: string) => {
     }
     const [fullMatch, linkText, url] = match;
     parts.push(
-      <a
-        key={url + match.index}
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-primary hover:underline"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {linkText}
-      </a>
+      <span key={url + match.index} className="text-primary font-bold">{linkText}</span>
     );
     lastIndex = match.index + fullMatch.length;
   }
-
-  if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
-  }
-  
-  if (parts.length === 0) {
-    return text;
-  }
-
-  return <>{parts.map((part, i) => <React.Fragment key={i}>{part}</React.Fragment>)}</>;
+  if (lastIndex < text.length) parts.push(text.substring(lastIndex));
+  return parts.length === 0 ? text : <>{parts.map((part, i) => <React.Fragment key={i}>{part}</React.Fragment>)}</>;
 };
 
+export default function ArticleCard({ article }: { article: Article }) {
+  const isRTL = article.language === 'rtl';
 
-type ArticleCardProps = {
-  article: Article;
-};
-
-export default function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <Link href={`/articles/${article.id}`} className="block h-full">
-      <Card className="h-full w-full flex flex-col bg-card/30 backdrop-blur-md border border-white/10 p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 group">
+    <Link href={`/articles/${article.id}`} className="block h-full group">
+      <Card 
+        className={cn(
+          "h-full w-full flex flex-col bg-card/40 backdrop-blur-md border border-white/10 p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:-translate-y-1",
+          isRTL && "font-arabic text-right"
+        )}
+        dir={article.language || 'ltr'}
+      >
         <CardHeader className="p-0">
-          {article.category && <Badge variant="secondary" className="mb-4 w-fit">{article.category}</Badge>}
-          <CardTitle className="font-headline text-xl text-primary leading-tight">
+          {article.category && (
+            <Badge variant="secondary" className="mb-6 w-fit bg-primary/20 text-primary border-primary/30 uppercase tracking-widest text-[10px] font-bold">
+              {article.category}
+            </Badge>
+          )}
+          <CardTitle className="font-headline text-2xl text-[#E8C15A] leading-tight group-hover:text-primary transition-colors">
             {renderWithLinks(article.headline)}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0 flex-grow pt-6 space-y-6">
-          <p className="text-base text-foreground/90 italic leading-relaxed">
+          <p className="text-lg text-foreground/90 italic leading-relaxed border-l-2 border-primary/30 pl-4 py-1">
             "{renderWithLinks(article.hook)}"
           </p>
           
-          {/* Strategic Insight with high-fidelity text fading effect */}
-          <div className="flex">
-            <div className="w-0.5 bg-primary/30 mr-4 self-stretch shrink-0" />
-            <div 
-              className="flex-grow"
-              style={{
-                maskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)',
-              }}
-            >
-              <p className="text-base text-foreground font-medium line-clamp-4 overflow-hidden leading-relaxed">
-                  {renderWithLinks(article.keyInsight)}
-              </p>
-            </div>
+          <div className="flex-grow">
+            <p className="text-base text-muted-foreground font-medium line-clamp-4 leading-relaxed">
+                {renderWithLinks(article.keyInsight)}
+            </p>
           </div>
         </CardContent>
-        <CardFooter className="p-0 pt-6 mt-auto">
+        <CardFooter className="p-0 pt-8 mt-auto">
           <div className="flex items-center text-sm font-bold text-primary uppercase tracking-widest group-hover:underline">
-            Read full insight
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            {isRTL ? 'قراءة التحليل بالكامل' : 'Read full insight'}
+            <ArrowRight className={cn("w-4 h-4 ml-2 transition-transform group-hover:translate-x-1", isRTL && "rotate-180 mr-2 ml-0")} />
           </div>
         </CardFooter>
       </Card>

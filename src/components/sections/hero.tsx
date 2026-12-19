@@ -33,7 +33,7 @@ const sideLogos = [
     "https://i.ibb.co/DgTk9pVf/KFMC.png"
 ];
 
-const DURATION = 3000; // ms
+const DURATION = 4000;
 
 const SwitchingHeroText = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -46,17 +46,11 @@ const SwitchingHeroText = () => {
                 setCurrentIndex((prevIndex) => (prevIndex + 1) % sentences.length);
             }, DURATION);
         }
-
         return () => clearTimeout(timer);
     }, [currentIndex, isHovered]);
 
-    const nextCard = () => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % sentences.length);
-    };
-
-    const prevCard = () => {
-        setCurrentIndex((prevIndex) => (prevIndex - 1 + sentences.length) % sentences.length);
-    };
+    const nextCard = () => setCurrentIndex((prevIndex) => (prevIndex + 1) % sentences.length);
+    const prevCard = () => setCurrentIndex((prevIndex) => (prevIndex - 1 + sentences.length) % sentences.length);
 
     return (
         <div 
@@ -69,57 +63,39 @@ const SwitchingHeroText = () => {
                 const isCurrent = position === 0;
 
                 let styles: React.CSSProperties = {
-                    transition: 'all 0.7s cubic-bezier(0.4, 0, 0.2, 1)',
+                    transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
                     position: 'absolute',
                     width: '95%',
                 };
 
-                if (isCurrent) { // Current card
-                    styles = {
-                        ...styles,
-                        transform: 'translateY(0) scale(1)',
-                        opacity: 1,
-                        zIndex: 30,
-                    };
-                } else if (position === sentences.length - 1) { // Previous card
-                    styles = {
-                        ...styles,
-                        transform: 'translateY(-1.5rem) scale(0.95) rotate(-3deg)',
-                        opacity: 1,
-                        zIndex: 25,
-                    };
-                } else { // Hidden cards
-                    styles = {
-                        ...styles,
-                        transform: 'translateY(2rem) scale(0.8)',
-                        opacity: 0,
-                        zIndex: 20,
-                    };
+                if (isCurrent) {
+                    styles = { ...styles, transform: 'translateY(0) scale(1)', opacity: 1, zIndex: 30 };
+                } else if (position === sentences.length - 1) {
+                    styles = { ...styles, transform: 'translateY(-1.5rem) scale(0.95) rotate(-2deg)', opacity: 0.8, zIndex: 25 };
+                } else {
+                    styles = { ...styles, transform: 'translateY(2rem) scale(0.8)', opacity: 0, zIndex: 20 };
                 }
 
                 return (
-                    <div
-                        key={index}
-                        style={styles}
-                    >
+                    <div key={index} style={styles}>
                         <div
                             className={cn(
-                                "relative overflow-hidden rounded-2xl p-6 shadow-xl w-full min-h-[150px] md:min-h-[130px] flex items-center justify-center",
+                                "relative overflow-hidden rounded-2xl p-8 shadow-2xl w-full min-h-[160px] flex items-center justify-center transition-colors",
                                 isCurrent 
-                                    ? "bg-primary text-primary-foreground border border-primary" 
-                                    : "bg-primary/20 backdrop-blur-lg border border-primary/50 text-foreground"
+                                    ? "bg-[#062a30]/95 text-[#FAF6EE] border border-primary/40 shadow-primary/20" 
+                                    : "bg-[#062a30]/60 backdrop-blur-lg border border-primary/20 text-[#FAF6EE]/80"
                             )}
                         >
-                            <p className="text-center px-6">{sentence}</p>
+                            <p className="text-center px-6 leading-relaxed font-medium">{sentence}</p>
                             {isCurrent && (
                                 <>
-                                    <div className="absolute top-4 right-4 text-xs font-mono text-primary-foreground/70">
-                                        {currentIndex + 1} of {sentences.length}
+                                    <div className="absolute top-4 right-4 text-[10px] font-mono opacity-50 uppercase tracking-widest">
+                                        Insight {currentIndex + 1}
                                     </div>
-                                    <div className="absolute bottom-0 left-0 h-1 bg-primary-foreground/20 w-full">
+                                    <div className="absolute bottom-0 left-0 h-1 bg-primary/20 w-full">
                                         <div
                                             key={currentIndex}
-                                            className="h-1 bg-primary-foreground"
+                                            className="h-1 bg-primary"
                                             style={{ animation: `progress-bar ${DURATION / 1000}s linear forwards` }}
                                         />
                                     </div>
@@ -130,22 +106,9 @@ const SwitchingHeroText = () => {
                 );
             })}
             
-            {/* Navigation controls */}
-            <div className="absolute inset-0 z-40 flex justify-between items-center">
-                <div 
-                    onClick={prevCard} 
-                    className="h-full w-1/2 cursor-pointer"
-                    aria-label="Previous card"
-                >
-                    <ChevronLeft className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 text-primary-foreground/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </div>
-                <div 
-                    onClick={nextCard} 
-                    className="h-full w-1/2 cursor-pointer"
-                    aria-label="Next card"
-                >
-                    <ChevronRight className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 text-primary-foreground/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </div>
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-40 flex justify-between px-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={prevCard} className="p-2 rounded-full bg-black/20 hover:bg-black/40 text-white" aria-label="Previous"><ChevronLeft className="w-6 h-6" /></button>
+                <button onClick={nextCard} className="p-2 rounded-full bg-black/20 hover:bg-black/40 text-white" aria-label="Next"><ChevronRight className="w-6 h-6" /></button>
             </div>
         </div>
     );
@@ -159,41 +122,25 @@ export default function HeroSection() {
     e.preventDefault();
     const servicesSection = document.getElementById('services');
     if (servicesSection) {
-      // Land exactly on the fully revealed content after scrub
-      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 3.0);
-      window.scrollTo({
-        top: targetScroll,
-        behavior: 'smooth'
-      });
+      const targetScroll = servicesSection.offsetTop + (window.innerHeight * 1.5);
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
     }
   };
 
   return (
     <section id="hero" ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-32 pb-16">
       
-      {/* Left-Side Vertical Logo Frame */}
       <div className="absolute top-1/2 -translate-y-[25%] left-8 lg:left-16 hidden lg:block z-30">
         <div className="h-[380px] w-64 bg-black/40 backdrop-blur-xl border border-primary/20 rounded-2xl shadow-2xl overflow-hidden relative flex flex-col">
             <div className="pt-6 pb-4 px-4 text-center bg-black/40 backdrop-blur-md z-20 border-b border-white/5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">You are in good company</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">Trusted Partner</p>
             </div>
-
-            <div className="absolute inset-x-0 top-[60px] h-12 bg-gradient-to-b from-black/40 to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/40 to-transparent z-10 pointer-events-none"></div>
-            
             <div className="flex-grow relative overflow-hidden z-0">
                 <div className="flex flex-col animate-marquee-scroll-down">
                     {[...sideLogos, ...sideLogos].map((logo, idx) => (
                         <div key={idx} className="h-[130px] w-full flex items-center justify-center p-3">
-                            <div className="relative w-48 h-24 bg-primary/30 backdrop-blur-sm border border-primary/50 rounded-2xl shadow-xl flex items-center justify-center transition-transform hover:scale-105 duration-300 p-4">
-                                <div className="relative w-full h-full">
-                                    <Image
-                                        src={logo}
-                                        alt="Partner Logo"
-                                        fill
-                                        className="object-contain"
-                                    />
-                                </div>
+                            <div className="relative w-48 h-24 bg-primary/10 backdrop-blur-sm border border-primary/30 rounded-2xl shadow-xl flex items-center justify-center transition-transform hover:scale-105 duration-300 p-4">
+                                <Image src={logo} alt="Partner" fill className="object-contain" />
                             </div>
                         </div>
                     ))}
@@ -202,11 +149,12 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center animate-fade-in-up flex-grow justify-center lg:max-w-4xl">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-headline font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary-foreground">
-          Strategy is Vision. Execution is Reality.
+      <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center flex-grow justify-center lg:max-w-4xl">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-headline font-bold mb-4 text-[#FAF6EE]">
+          Strategy is Vision.<br />
+          <span className="text-[#E8C15A]">Execution is Reality.</span>
         </h1>
-        <p className="text-xl sm:text-2xl md:text-4xl text-foreground font-headline mb-8 h-10 md:h-12">
+        <p className="text-xl sm:text-2xl md:text-4xl text-[#FAF6EE]/90 font-headline mb-12">
             I Bridge the Gap.
         </p>
         
@@ -214,119 +162,46 @@ export default function HeroSection() {
             <SwitchingHeroText />
         </div>
         
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Button size="lg" className="group" onClick={handleScrollToServices}>
-              Audit My Portfolio Strategy
+        <div className="flex flex-col sm:flex-row items-center gap-6 mt-4">
+            <Button size="lg" className="group bg-[#E8C15A] text-black hover:bg-[#E8C15A]/90 font-bold px-8 h-14" onClick={handleScrollToServices}>
+              Audit Portfolio Strategy
               <ArrowDown className="w-5 h-5 ml-2 transition-transform group-hover:translate-y-1" />
             </Button>
             <Link href="/articles">
-                <Button size="lg" variant="outline" className="group">
-                    Explore My Manifesto
+                <Button size="lg" variant="outline" className="group border-[#E8C15A] text-[#E8C15A] hover:bg-[#E8C15A]/10 font-bold px-8 h-14">
+                    Explore Manifesto
                     <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                 </Button>
             </Link>
         </div>
-
-        {/* Mobile recognition badge */}
-        <div className="mt-8 lg:hidden animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-            <Dialog>
-                <DialogTrigger asChild>
-                    <button className="flex items-center gap-4 px-5 py-3 bg-primary/10 backdrop-blur-xl border border-primary/30 rounded-2xl hover:bg-primary/20 transition-all group shadow-2xl shadow-primary/5">
-                        <div className="relative w-16 h-16 flex-shrink-0">
-                             <div className="absolute inset-0 bg-primary/20 blur-md rounded-full animate-pulse"></div>
-                             {ipmImage ? (
-                                <Image src={ipmImage.imageUrl} alt="IPM" fill className="object-contain drop-shadow-md" />
-                             ) : (
-                                <div className="h-full w-full rounded-full bg-primary/20 flex items-center justify-center">
-                                    <Trophy className="w-8 h-8 text-primary" />
-                                </div>
-                             )}
-                        </div>
-                        <div className="text-left">
-                            <p className="text-[10px] font-bold text-primary uppercase tracking-widest leading-none mb-1">IPM Featured Author</p>
-                            <p className="text-[12px] font-headline font-bold text-foreground uppercase tracking-tight leading-none">Global Recognition 2026</p>
-                        </div>
-                        <ExternalLink className="w-3.5 h-3.5 text-primary/50 group-hover:text-primary ml-2" />
-                    </button>
-                </DialogTrigger>
-                <DialogContent className="p-0 border-0 w-[95vw] h-[85vh] max-w-5xl">
-                    <DialogHeader className="sr-only">
-                        <DialogTitle>IPM Author Profile</DialogTitle>
-                        <DialogDescription>Credential verification for Eng. Sameh Moussa.</DialogDescription>
-                    </DialogHeader>
-                    <iframe 
-                        src="https://hub.instituteprojectmanagement.com/ipm-author-2026/same7mousa/" 
-                        className="w-full h-full rounded-lg"
-                        title="IPM Author Profile"
-                    ></iframe>
-                </DialogContent>
-            </Dialog>
-        </div>
       </div>
       
-      {/* Right-Side Stack */}
       <div className="absolute top-1/2 -translate-y-1/2 right-8 lg:right-16 w-64 hidden lg:block z-30 space-y-4">
         <Dialog>
             <DialogTrigger asChild>
-                <div className="cursor-pointer group relative bg-card/60 backdrop-blur-2xl border border-primary/40 rounded-2xl shadow-[0_0_50px_rgba(255,191,0,0.1)] overflow-hidden transition-all duration-500 hover:shadow-primary/30 hover:border-primary/80 hover:-translate-y-2 p-6 flex flex-col items-center">
+                <div className="cursor-pointer group relative bg-card/80 backdrop-blur-2xl border border-primary/40 rounded-2xl shadow-[0_0_50px_rgba(255,191,0,0.15)] overflow-hidden transition-all duration-500 hover:shadow-primary/30 hover:border-primary/80 hover:-translate-y-2 p-6 flex flex-col items-center">
                     <div className="relative mb-4 w-40 h-40">
                         <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full animate-pulse"></div>
                         <div className="relative w-full h-full flex items-center justify-center overflow-visible">
                             {ipmImage ? (
-                                <Image
-                                    src={ipmImage.imageUrl}
-                                    alt="IPM Badge Visual"
-                                    fill
-                                    className="object-contain drop-shadow-[0_0_15px_rgba(255,191,0,0.4)] transition-transform duration-500 group-hover:scale-110"
-                                />
+                                <Image src={ipmImage.imageUrl} alt="IPM" fill className="object-contain drop-shadow-[0_0_15px_rgba(255,191,0,0.4)] transition-transform duration-500 group-hover:scale-110" />
                             ) : (
                                 <Trophy className="w-16 h-16 text-primary drop-shadow-[0_0_10px_rgba(255,191,0,0.6)]" />
                             )}
                         </div>
-                        {/* 2026 Year Badge - Precision Positioned Lower & Further Right */}
-                        <div className="absolute bottom-6 right-6 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10 transition-all group-hover:scale-110">
-                            2026
-                        </div>
+                        <div className="absolute bottom-6 right-6 bg-primary text-black text-[10px] font-bold px-3 py-1.5 rounded-full shadow-xl border-2 border-background z-10">2026</div>
                     </div>
-                    
                     <div className="text-center space-y-1.5">
-                        <p className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] animate-in fade-in slide-in-from-top-2 duration-700">IPM Global Author</p>
+                        <p className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">IPM Global Author</p>
                         <h3 className="text-sm font-headline font-bold text-foreground leading-tight">Institute of Project Management</h3>
-                        <p className="text-[10px] text-muted-foreground italic">"The Algorithmic PMO"</p>
                     </div>
-
-                    <div className="mt-5 pt-4 border-t border-primary/10 w-full flex items-center justify-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest group-hover:text-foreground transition-colors duration-300">
-                        Verify Credential <ExternalLink className="w-3.5 h-3.5" />
-                    </div>
+                    <div className="mt-5 pt-4 border-t border-primary/10 w-full flex items-center justify-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest">Verify <ExternalLink className="w-3.5 h-3.5" /></div>
                 </div>
             </DialogTrigger>
-            <DialogContent className="p-0 border-0 w-[90vw] h-[90vh] max-w-5xl bg-background/95 backdrop-blur-xl">
-                <DialogHeader className="sr-only">
-                    <DialogTitle>IPM Author Profile</DialogTitle>
-                    <DialogDescription>Verification of IPM Author status for Eng. Sameh Moussa.</DialogDescription>
-                </DialogHeader>
-                <iframe 
-                    src="https://hub.instituteprojectmanagement.com/ipm-author-2026/same7mousa/" 
-                    className="w-full h-full rounded-lg"
-                    title="IPM Author Profile"
-                ></iframe>
+            <DialogContent className="p-0 border-0 w-[95vw] h-[90vh] max-w-6xl bg-background/95 backdrop-blur-xl">
+                <iframe src="https://hub.instituteprojectmanagement.com/ipm-author-2026/same7mousa/" className="w-full h-full rounded-lg" title="IPM Profile"></iframe>
             </DialogContent>
         </Dialog>
-
-        <div className="bg-card/50 backdrop-blur-xl border border-primary/30 rounded-xl shadow-2xl shadow-primary/10 overflow-hidden transition-all duration-300 hover:shadow-primary/20 hover:border-primary/60 hover:-translate-y-1">
-            <div className="bg-primary px-4 py-2">
-                <h3 className="font-headline text-sm font-bold text-primary-foreground text-center tracking-wide">My Current Role</h3>
-            </div>
-            <div className="p-4">
-                <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                    Strategic Planning & Cost Efficiency Consultant
-                    <span className="block my-1.5 text-primary/50">·</span>
-                    Driving Efficiency in Major Government Portfolios
-                    <span className="block my-1.5 text-primary/50">·</span>
-                    Digital Transformation & Governance
-                </p>
-            </div>
-        </div>
       </div>
 
     </section>

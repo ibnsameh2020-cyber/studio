@@ -1,8 +1,6 @@
+
 import React from 'react';
 
-/**
- * Helper to inject JSON-LD structured data into the head.
- */
 export function StructuredData({ data }: { data: Record<string, any> }) {
   return (
     <script
@@ -20,9 +18,11 @@ export const BASE_PERSON = {
   url: 'https://samehinsights.com',
   sameAs: [
     'https://sa.linkedin.com/in/samehmoussa',
-    'https://twitter.com/SamehInsights'
+    'https://twitter.com/SamehInsights',
+    'https://t.me/SAMEH_INSIGHTS'
   ],
-  description: 'Expert in digital transformation, leading $120M+ programs and establishing AI-driven PMOs.',
+  description: 'Executive EPMO consultant and AI governance expert with 20+ years of experience leading multi-million dollar digital transformation programs in the GCC.',
+  knowsAbout: ['EPMO', 'AI Governance', 'Vision 2030', 'SDAIA', 'Digital Transformation'],
 };
 
 export const BASE_WEBSITE = {

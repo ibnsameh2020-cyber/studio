@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -18,67 +19,47 @@ export default function FloatingCallButton() {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 1500);
-
+    const timer = setTimeout(() => setIsVisible(true), 1500);
     const handleScroll = () => {
       const footer = document.querySelector('footer');
       if (footer) {
         const footerRect = footer.getBoundingClientRect();
-        // Hide the button when the top of the footer is visible in the viewport
-        if (footerRect.top < window.innerHeight) {
-          setIsFooterVisible(true);
-        } else {
-          setIsFooterVisible(false);
-        }
+        setIsFooterVisible(footerRect.top < window.innerHeight);
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial check
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', handleScroll); };
   }, []);
-
-  const showButton = isVisible && !isFooterVisible;
-
 
   return (
     <Dialog>
         <DialogTrigger asChild>
             <Button
               className={cn(
-                "group fixed bottom-6 left-6 z-50 flex items-center justify-center overflow-hidden whitespace-nowrap shadow-lg rounded-full transition-all duration-300 ease-in-out no-print",
-                "h-11 w-11 hover:w-32",
-                "bg-primary/70 text-primary-foreground", // 30% transparent
-                "hover:bg-primary/90",
-                "gap-0 group-hover:gap-2",
-                showButton ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"
+                "group fixed bottom-8 left-8 z-[60] flex items-center justify-center overflow-hidden whitespace-nowrap shadow-2xl rounded-full transition-all duration-500 ease-in-out no-print",
+                "h-14 w-14 hover:w-40 border-2 border-primary/20",
+                "bg-[#E8C15A]/90 text-black hover:bg-[#E8C15A]",
+                "gap-0 group-hover:gap-3",
+                isVisible && !isFooterVisible ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"
               )}
-              aria-label="Book a Call"
+              aria-label="Book a Strategic Discovery Call"
             >
               <CalendarPlus className="h-6 w-6 flex-shrink-0" />
-              <span className="max-w-0 opacity-0 transition-all duration-300 group-hover:max-w-xs group-hover:opacity-100">
+              <span className="max-w-0 opacity-0 transition-all duration-300 group-hover:max-w-xs group-hover:opacity-100 font-bold uppercase tracking-widest text-[10px]">
                 Book a Call
               </span>
             </Button>
         </DialogTrigger>
-        <DialogContent className="p-0 border-0 w-[90vw] h-[90vh] max-w-5xl">
+        <DialogContent className="p-0 border-0 w-[95vw] h-[90vh] max-w-6xl shadow-2xl bg-black/95">
             <DialogHeader className="sr-only">
               <DialogTitle>Schedule a Discovery Call</DialogTitle>
-              <DialogDescription>
-                Use the calendar below to book a 15-minute introductory call.
-              </DialogDescription>
+              <DialogDescription>Book a 15-minute strategic consultation via Cal.com.</DialogDescription>
             </DialogHeader>
             <iframe 
                 src="https://cal.com/eng.samehmoussa/15min?layout=column_view" 
                 className="w-full h-full rounded-lg"
                 frameBorder="0"
-                title="Schedule a Discovery Call"
+                title="Cal.com Booking"
             ></iframe>
         </DialogContent>
     </Dialog>
