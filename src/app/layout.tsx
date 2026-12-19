@@ -12,8 +12,8 @@ import FloatingCallButton from '@/components/shared/floating-call-button';
 import SmoothScroll from '@/components/shared/smooth-scroll';
 import { StructuredData, BASE_PERSON, BASE_WEBSITE } from '@/lib/structured-data';
 
-const siteTitle = 'Sameh Moussa | EPMO, Digital Transformation & AI Governance';
-const siteDescription = 'Professional portfolio of Sameh Moussa. Executive EPMO, Stage-Gate portfolio governance, EXPRO cost efficiency, and SDAIA AI governance frameworks for Saudi Arabia & the GCC.';
+const siteTitle = 'Sameh Moussa | Sameh Insights | EPMO, Digital Transformation & AI Governance';
+const siteDescription = 'Professional portfolio of Sameh Moussa and Sameh Insights. Executive EPMO, Stage-Gate portfolio governance, EXPRO cost efficiency, and SDAIA AI governance frameworks for Saudi Arabia & the GCC.';
 const siteUrl = 'https://samehinsights.com';
 const ogImageUrl = '/samehinsights-og.jpg';
 const absoluteOgImageUrl = `${siteUrl}${ogImageUrl}`;
@@ -28,10 +28,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: `%s | Sameh Moussa`,
+    template: `%s | Sameh Moussa | Sameh Insights`,
   },
   description: siteDescription,
-  keywords: ['Sameh Moussa', 'Sameh Moussa PMO', 'Sameh Moussa AI Governance', 'Strategic PMO', 'EPMO Saudi Arabia', 'Digital Transformation GCC', 'SDAIA AI Governance', 'Vision 2030 Consultant'],
+  keywords: [
+    'Sameh Moussa', 
+    'Sameh Insights', 
+    'Sameh Moussa PMO', 
+    'Sameh Moussa AI Governance', 
+    'Sameh Insights Strategic Advisory',
+    'Strategic PMO', 
+    'EPMO Saudi Arabia', 
+    'Digital Transformation GCC', 
+    'SDAIA AI Governance', 
+    'Vision 2030 Consultant'
+  ],
   alternates: {
     canonical: '/',
   },
@@ -41,7 +52,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: 'Sameh Moussa Insights',
+    siteName: 'Sameh Moussa | Sameh Insights',
     locale: 'en_US',
     type: 'website',
     images: [
@@ -49,7 +60,7 @@ export const metadata: Metadata = {
         url: absoluteOgImageUrl,
         width: 1200,
         height: 630,
-        alt: 'Sameh Moussa Strategic Insights',
+        alt: 'Sameh Moussa | Sameh Insights Strategic Insights',
       },
     ],
   },

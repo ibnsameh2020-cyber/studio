@@ -132,7 +132,7 @@ export default function HeroSection() {
       
       {/* Hidden SEO-only anchor for authority attribution */}
       <div className="sr-only">
-        <h1>Sameh Moussa Professional Portfolio</h1>
+        <h1>Sameh Moussa | Sameh Insights | Professional Portfolio</h1>
         <p>Expert in Strategic EPMO, Digital Transformation, and AI Governance.</p>
       </div>
 
