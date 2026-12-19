@@ -1,3 +1,4 @@
+
 'use client';
 
 import AboutMeCtaSection from '@/components/sections/about-me-cta';
@@ -74,6 +75,15 @@ export default function HomeClient() {
       )
     },
     { 
+      id: 'experience', 
+      component: (
+        <div className="flex flex-col items-center w-full pt-20">
+          <div data-reveal className="mb-4"><ExperienceHeader /></div>
+          <ExperienceSection />
+        </div>
+      )
+    },
+    { 
       id: 'engagement', 
       component: (
         <>
@@ -107,15 +117,6 @@ export default function HomeClient() {
           <div data-reveal className="mb-12"><GlobalExpertiseHeader /></div>
           <GlobalExpertiseCompetencies />
         </>
-      )
-    },
-    { 
-      id: 'experience', 
-      component: (
-        <div className="flex flex-col items-center w-full pt-20">
-          <div data-reveal className="mb-4"><ExperienceHeader /></div>
-          <ExperienceSection />
-        </div>
       )
     },
     { 

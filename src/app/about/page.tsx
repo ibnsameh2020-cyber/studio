@@ -1,3 +1,4 @@
+
 import AnimatedSection from '@/components/animated-section';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
@@ -6,7 +7,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About Eng. Sameh Moussa',
-  description: 'Discover the journey, philosophy, and strategic mindset of Eng. Sameh Moussa. From engineering roots to strategic governance excellence.',
+  description: 'Discover the journey, philosophy, and strategic mindset of Eng. Sameh Moussa. Currently leading Strategic Planning at SIO.',
 };
 
 export default function AboutPage() {
@@ -83,7 +84,7 @@ export default function AboutPage() {
                      <div className="text-center max-w-3xl mx-auto bg-card/30 backdrop-blur-sm border border-border/20 rounded-2xl p-8 md:p-12 shadow-xl transition-all duration-300 hover:border-primary/80 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
                         <h2 className="text-3xl md:text-5xl font-headline font-bold">The Promise</h2>
                         <p className="text-md md:text-lg text-muted-foreground mt-4 leading-relaxed">
-                            I do not offer generic templates; I offer a partnership to navigate the chaos of transformation. Let’s build an organization that is efficient by design, strategic by intent, and human by nature.
+                            I do not offer generic templates; I offer a partnership to navigate the chaos of transformation. Currently collaborating with the <strong>Saudi Irrigation Organization (SIO)</strong> to align digital initiatives with strategic excellence, I help build organizations that are efficient by design, strategic by intent, and human by nature.
                         </p>
                     </div>
                 </AnimatedSection>

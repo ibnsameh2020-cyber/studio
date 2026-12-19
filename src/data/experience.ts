@@ -11,7 +11,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
     {
         id: 1,
-        date: 'Aug 2025 – Present',
+        date: 'Jan 2025 – Present',
         title: 'Strategic Planning & Cost Efficiency Consultant',
         company: 'Saudi Irrigation Organization (SIO)',
         description: 'Leading strategic planning and spending efficiency initiatives.',
@@ -19,7 +19,7 @@ export const experience: ExperienceItem[] = [
     },
     {
         id: 2,
-        date: 'Aug 2024 – Jul 2025',
+        date: 'Aug 2024 – Dec 2024',
         title: 'IT-PMO Consultant',
         company: 'Saudi Irrigation Organization (SIO)',
         description: 'Establishing IT-PMO governance frameworks.',
