@@ -7,14 +7,16 @@ import {
   Check,
   Copy,
   Download,
+  Lightbulb,
   Linkedin,
   Mail,
   RotateCcw,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-type Lang = 'ar' | 'en';
+type Lang = 'en' | 'ar';
 type View = 'intro' | 'quiz' | 'result';
 type PillarId = 'epmo' | 'ai' | 'data' | 'ea' | 'value';
 
@@ -206,7 +208,7 @@ const SECTORS = [
 ];
 
 export default function DiagnosticPage() {
-  const [lang, setLang] = useState<Lang>('ar');
+  const [lang, setLang] = useState<Lang>('en');
   const [view, setView] = useState<View>('intro');
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => new Array(QUESTIONS.length).fill(null));
@@ -240,7 +242,7 @@ export default function DiagnosticPage() {
     const p = scores.pct;
     if (p <= 34) {
       return {
-        tone: 'text-[#FF5C5C] bg-[#FF5C5C]/15 border-[#FF5C5C]/40',
+        tone: 'text-destructive bg-destructive/15 border-destructive/40',
         label: isAr ? 'المستوى 1: تشغيل عشوائي وتعرّض مرتفع للمخاطر' : 'Tier 1: Exposed / Ad-Hoc Operations',
         desc: isAr
           ? 'الاعتماد على التقارير اليدوية وتجارب AI غير المحكومة يخلق مخاطر امتثال وهدر مالي عالية. الأولوية خلال 90 يوماً: بناء سجل أصول AI وبوابات تحقق أساسية قبل أي توسّع.'
@@ -249,7 +251,7 @@ export default function DiagnosticPage() {
     }
     if (p <= 59) {
       return {
-        tone: 'text-[#F9B224] bg-[#F9B224]/15 border-[#F9B224]/40',
+        tone: 'text-primary bg-primary/15 border-primary/40',
         label: isAr ? 'المستوى 2: حوكمة ورقية وردّ فعل' : 'Tier 2: Reactive / Paper Governance',
         desc: isAr
           ? 'توجد جهود وسياسات متفرقة، لكنها لا تمنع مشاريع البطيخة ولا تربط الإطلاق بعائد موثق بالريال. الأولوية: تحويل السياسات إلى بوابات Stage-Gate فعلية وربط التقارير بالمصدر.'
@@ -258,7 +260,7 @@ export default function DiagnosticPage() {
     }
     if (p <= 82) {
       return {
-        tone: 'text-[#64FFDA] bg-[#64FFDA]/15 border-[#64FFDA]/40',
+        tone: 'text-primary bg-primary/15 border-primary/50',
         label: isAr ? 'المستوى 3: حوكمة منظّمة وقابلة للقياس' : 'Tier 3: Structured & Measurable Governance',
         desc: isAr
           ? 'أساس مؤسسي قوي ومتقدم في أغلب المحاور. التركيز خلال 90 يوماً على إغلاق الفجوات الثلاث أدناه وتفعيل بوابات القيمة بعد الإطلاق واختبار ضوابط وكلاء الـ AI.'
@@ -266,7 +268,7 @@ export default function DiagnosticPage() {
       };
     }
     return {
-      tone: 'text-[#64FFDA] bg-[#64FFDA]/15 border-[#64FFDA]/40',
+      tone: 'text-primary bg-primary/20 border-primary/60',
       label: isAr ? 'المستوى 4: جاهزية تنفيذية واستباقية (Boardroom-Ready)' : 'Tier 4: Boardroom-Ready & Predictive',
       desc: isAr
         ? 'نضج قيادي متقدم يجمع بين سرعة التنفيذ وانضباط سدايا وقياس وكفاءة الإنفاق. الأولوية هي الاستدامة وتدقيق الوكلاء المستقلين دورياً.'
@@ -331,100 +333,121 @@ export default function DiagnosticPage() {
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#0A0C10] text-[#FAFAFA] pt-28 pb-16 px-4"
-      style={{ fontFamily: isAr ? "'Cairo', 'Inter', sans-serif" : "'Inter', 'Cairo', sans-serif" }}
+      className={cn(
+        'relative overflow-hidden min-h-screen text-foreground pt-28 pb-20 px-4',
+        isAr ? 'font-arabic' : 'font-body'
+      )}
     >
-      <div className="max-w-4xl mx-auto">
-        {/* Top Utility Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 rounded-2xl border border-white/10 bg-[#11161F]/90 px-4 py-3 print:hidden no-print">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#074F57] to-[#0B2D36] border border-[#F9B224]/40 flex items-center justify-center font-extrabold text-[#F9B224]">
-              SI
-            </div>
+      {/* Animated background blobs matching the rest of samehinsights.com */}
+      <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none absolute-blobs no-print">
+        <div className="absolute top-0 left-1/4 h-[30rem] w-[30rem] bg-primary/20 rounded-full blur-3xl animate-blob-2"></div>
+        <div className="absolute top-1/2 left-1/2 h-[20rem] w-[20rem] bg-accent/20 rounded-full blur-3xl animate-blob-1"></div>
+        <div className="absolute -bottom-1/4 right-1/4 h-[25rem] w-[25rem] bg-primary/10 rounded-full blur-3xl animate-blob-3"></div>
+        <div className="absolute bottom-0 left-1/3 h-[20rem] w-[20rem] bg-accent/10 rounded-full blur-3xl animate-blob-4"></div>
+        <div className="absolute top-1/4 right-1/3 h-[22rem] w-[22rem] bg-primary/15 rounded-full blur-3xl animate-blob-5"></div>
+        <div className="absolute bottom-1/3 left-1/4 h-[28rem] w-[28rem] bg-accent/15 rounded-full blur-3xl animate-blob-6"></div>
+      </div>
+
+      <div className="relative z-10 max-w-4xl mx-auto">
+        {/* Top Utility Strip using exact main navbar logo & site palette */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 rounded-2xl border border-border/40 bg-card/40 backdrop-blur-md px-5 py-3.5 shadow-lg print:hidden no-print">
+          <div className="flex items-center gap-2.5">
+            <Lightbulb className="w-6 h-6 text-primary shrink-0" />
             <div>
-              <div className="text-sm font-extrabold leading-tight">Sameh Insights</div>
-              <div className="text-xs font-semibold text-[#64FFDA]">
+              <div className="text-base font-headline font-bold leading-tight text-foreground">
+                Sameh insights
+              </div>
+              <div className="text-xs font-medium text-primary">
                 {isAr ? 'حوكمة الـ AI · الـ EPMO · كفاءة الإنفاق' : 'KSA AI Governance · EPMO · EXPRO'}
               </div>
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl bg-[#0A0C10] border border-white/10 p-1 gap-1">
-            <button
-              type="button"
-              onClick={() => setLang('ar')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                isAr ? 'bg-[#074F57] text-white ring-1 ring-[#64FFDA]/40' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              العربية
-            </button>
+          <div className="inline-flex rounded-full bg-background/60 border border-border/50 p-1 gap-1">
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                !isAr ? 'bg-[#074F57] text-white ring-1 ring-[#64FFDA]/40' : 'text-slate-400 hover:text-white'
-              }`}
+              className={cn(
+                'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200',
+                !isAr
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
             >
               English
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('ar')}
+              className={cn(
+                'px-3.5 py-1.5 rounded-full text-xs font-semibold font-arabic transition-all duration-200',
+                isAr
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              العربية
             </button>
           </div>
         </div>
 
         {/* INTRO */}
         {view === 'intro' && (
-          <section className="rounded-3xl border border-white/10 bg-[#11161F] p-6 sm:p-9 shadow-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F9B224]/40 bg-[#F9B224]/10 px-4 py-1.5 text-xs font-bold text-[#F9B224] mb-4">
+          <section className="rounded-2xl border border-border/40 bg-card/40 backdrop-blur-md p-6 sm:p-10 shadow-xl transition-all duration-300 hover:border-primary/50">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-5">
               <Sparkles className="w-3.5 h-3.5" />
               {isAr ? 'أداة تشخيص تنفيذية · 3 دقائق · 10 أسئلة' : 'Executive Diagnostic · 3 Minutes · 10 Questions'}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight mb-4">
+            <h1 className={cn('text-3xl sm:text-4xl font-bold leading-tight mb-4 text-foreground', !isAr && 'font-headline')}>
               {isAr ? (
                 <>
-                  اختبار جاهزية <span className="text-[#F9B224]">حوكمة الـ AI والـ EPMO</span> في 3 دقائق
+                  اختبار جاهزية <span className="text-primary">حوكمة الـ AI والـ EPMO</span> في 3 دقائق
                 </>
               ) : (
                 <>
-                  3-Minute <span className="text-[#F9B224]">KSA AI Governance &amp; EPMO</span> Readiness Diagnostic
+                  3-Minute <span className="text-primary">KSA AI Governance &amp; EPMO</span> Readiness Diagnostic
                 </>
               )}
             </h1>
 
-            <p className="text-slate-300 text-base leading-relaxed mb-6 max-w-2xl">
+            <p className="text-muted-foreground text-base leading-relaxed mb-7 max-w-2xl">
               {isAr
                 ? 'قياس تنفيذي سريع يكشف فجوات التحول الرقمي، مشاريع البطيخة، جاهزية ضوابط سدايا (SDAIA) وقياس (DGA Qiyas) وكفاءة الإنفاق (EXPRO)، مع تقرير أولويات لـ 90 يوماً قابلاً للطباعة فوراً.'
                 : 'A crisp executive benchmark exposing Watermelon Projects, SDAIA & NIST AI RMF readiness gaps, DGA Qiyas / NORA alignment, and EXPRO value leakage, with an instant printable 90-day action scorecard.'}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-7">
               {PILLARS.map((p) => (
-                <div key={p.id} className="rounded-xl border border-white/10 bg-[#161D29] p-3">
-                  <div className="text-[11px] font-semibold text-[#64FFDA] mb-0.5">{isAr ? p.tagAr : p.tagEn}</div>
-                  <div className="text-xs font-bold">{isAr ? p.ar : p.en}</div>
+                <div
+                  key={p.id}
+                  className="rounded-xl border border-border/40 bg-background/40 backdrop-blur-sm p-3.5 transition-all duration-200 hover:border-primary/60"
+                >
+                  <div className="text-[11px] font-semibold text-primary mb-1">{isAr ? p.tagAr : p.tagEn}</div>
+                  <div className="text-xs font-bold text-foreground">{isAr ? p.ar : p.en}</div>
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   {isAr ? 'القطاع (اختياري)' : 'Sector (Optional)'}
                 </label>
                 <select
                   value={sector}
                   onChange={(e) => setSector(e.target.value)}
-                  className="w-full rounded-xl bg-[#0A0C10] border border-white/15 px-3.5 py-3 text-sm text-white focus:border-[#F9B224] outline-none"
+                  className="w-full rounded-xl bg-background/70 border border-border/60 px-3.5 py-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition"
                 >
                   {SECTORS.map((s) => (
-                    <option key={s.id} value={s.id}>
+                    <option key={s.id} value={s.id} className="bg-card text-foreground">
                       {isAr ? s.ar : s.en}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   {isAr ? 'اسم الجهة / الشركة (اختياري لتخصيص التقرير)' : 'Organization Name (Optional for PDF)'}
                 </label>
                 <input
@@ -432,7 +455,7 @@ export default function DiagnosticPage() {
                   value={orgName}
                   onChange={(e) => setOrgName(e.target.value)}
                   placeholder={isAr ? 'مثال: هيئة حكومية أو شركة استشارات بالرياض' : 'e.g., Riyadh GovTech Firm'}
-                  className="w-full rounded-xl bg-[#0A0C10] border border-white/15 px-3.5 py-3 text-sm text-white focus:border-[#F9B224] outline-none"
+                  className="w-full rounded-xl bg-background/70 border border-border/60 px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition"
                 />
               </div>
             </div>
@@ -443,14 +466,14 @@ export default function DiagnosticPage() {
                 setIdx(0);
                 setView('quiz');
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F9B224] to-[#E09A12] px-7 py-3.5 text-base font-extrabold text-[#0A0C10] shadow-lg shadow-[#F9B224]/20 hover:brightness-105 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 hover:-translate-y-0.5 transition-all duration-200"
             >
               {isAr ? 'ابدأ التشخيص الآن' : 'Start Diagnostic'}
               {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </button>
 
-            <div className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="w-4 h-4 text-[#64FFDA] shrink-0" />
+            <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
               <span>
                 {isAr
                   ? 'خصوصية 100%: لا يُطلب بريدك الإلكتروني ولا تُخزَّن أي بيانات على خوادم خارجية، فكل الحسابات تتم داخل متصفحك فقط.'
@@ -462,26 +485,28 @@ export default function DiagnosticPage() {
 
         {/* QUIZ */}
         {view === 'quiz' && (
-          <section className="rounded-3xl border border-white/10 bg-[#11161F] p-6 sm:p-8 shadow-2xl">
+          <section className="rounded-2xl border border-border/40 bg-card/40 backdrop-blur-md p-6 sm:p-9 shadow-xl">
             <div className="mb-6">
-              <div className="flex justify-between items-center text-xs font-bold mb-2">
-                <span className="text-[#64FFDA]">
+              <div className="flex justify-between items-center text-xs font-semibold mb-2">
+                <span className="text-primary">
                   {isAr ? `${currentPillar.ar} (${currentPillar.tagAr})` : `${currentPillar.en} (${currentPillar.tagEn})`}
                 </span>
-                <span className="text-[#F9B224]">
+                <span className="text-foreground font-bold">
                   {idx + 1} / {QUESTIONS.length}
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-[#0A0C10] border border-white/10 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-background/60 border border-border/40 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#074F57] via-[#64FFDA] to-[#F9B224] transition-all duration-300"
+                  className="h-full rounded-full bg-primary transition-all duration-300"
                   style={{ width: `${((idx + 1) / QUESTIONS.length) * 100}%` }}
                 />
               </div>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-extrabold leading-snug mb-2">{isAr ? q.ar : q.en}</h2>
-            <p className="text-sm text-slate-400 mb-6">{isAr ? q.ctxAr : q.ctxEn}</p>
+            <h2 className={cn('text-xl sm:text-2xl font-bold leading-snug mb-2 text-foreground', !isAr && 'font-headline')}>
+              {isAr ? q.ar : q.en}
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6">{isAr ? q.ctxAr : q.ctxEn}</p>
 
             <div className="grid gap-3 mb-6">
               {q.opts.map((opt, optIdx) => {
@@ -496,20 +521,24 @@ export default function DiagnosticPage() {
                       setAnswers(next);
                       setNotice('');
                     }}
-                    className={`w-full text-start rounded-2xl border p-4 flex items-start gap-3.5 transition ${
+                    className={cn(
+                      'w-full text-start rounded-xl border p-4 flex items-start gap-3.5 transition-all duration-200',
                       active
-                        ? 'border-[#F9B224] bg-[#F9B224]/15 shadow-md'
-                        : 'border-white/10 bg-[#161D29] hover:border-[#64FFDA]/40 hover:bg-[#074F57]/20'
-                    }`}
+                        ? 'border-primary bg-primary/15 shadow-md shadow-primary/10'
+                        : 'border-border/40 bg-background/40 hover:border-primary/60 hover:bg-primary/5'
+                    )}
                   >
                     <span
-                      className={`h-7 w-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
-                        active ? 'bg-[#F9B224] text-[#0A0C10]' : 'bg-[#0A0C10] text-[#F9B224] border border-white/10'
-                      }`}
+                      className={cn(
+                        'h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors',
+                        active
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-card text-primary border border-border/60'
+                      )}
                     >
                       {optIdx + 1}
                     </span>
-                    <span className="text-sm sm:text-base font-semibold leading-relaxed">
+                    <span className="text-sm sm:text-base font-medium leading-relaxed text-foreground">
                       {isAr ? opt.ar : opt.en}
                     </span>
                   </button>
@@ -517,22 +546,23 @@ export default function DiagnosticPage() {
               })}
             </div>
 
-            {notice && <p className="text-xs font-bold text-[#FF5C5C] mb-4">{notice}</p>}
+            {notice && <p className="text-xs font-semibold text-destructive mb-4">{notice}</p>}
 
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => idx > 0 && setIdx(idx - 1)}
-                className={`rounded-xl border border-white/10 bg-[#161D29] px-5 py-2.5 text-sm font-bold hover:border-[#64FFDA]/50 transition ${
-                  idx === 0 ? 'invisible' : ''
-                }`}
+                className={cn(
+                  'rounded-full border border-border/60 bg-background/50 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary/70 transition',
+                  idx === 0 && 'invisible'
+                )}
               >
                 {isAr ? 'السابق' : 'Previous'}
               </button>
               <button
                 type="button"
                 onClick={handleNext}
-                className="rounded-xl bg-gradient-to-r from-[#F9B224] to-[#E09A12] px-6 py-3 text-sm font-extrabold text-[#0A0C10] hover:brightness-105 transition"
+                className="rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition"
               >
                 {idx === QUESTIONS.length - 1
                   ? isAr
@@ -548,13 +578,13 @@ export default function DiagnosticPage() {
 
         {/* RESULT */}
         {view === 'result' && (
-          <section className="rounded-3xl border border-white/10 bg-[#11161F] p-6 sm:p-8 shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 mb-6 border-b border-white/10">
+          <section className="rounded-2xl border border-border/40 bg-card/40 backdrop-blur-md p-6 sm:p-9 shadow-xl">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 mb-6 border-b border-border/40">
               <div className="md:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#F9B224]/40 bg-[#F9B224]/10 px-3.5 py-1 text-xs font-bold text-[#F9B224] mb-3">
-                  {isAr ? 'بطاقة الجاهزية التنفيذية · Sameh Insights' : 'Executive Readiness Scorecard · Sameh Insights'}
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-3">
+                  {isAr ? 'بطاقة الجاهزية التنفيذية · Sameh insights' : 'Executive Readiness Scorecard · Sameh insights'}
                 </div>
-                <div className="text-xs font-bold text-[#64FFDA] mb-1">
+                <div className="text-xs font-semibold text-muted-foreground mb-1">
                   {orgName.trim()
                     ? `${orgName.trim()} · ${sectorObj ? (isAr ? sectorObj.ar : sectorObj.en) : ''}`
                     : sectorObj
@@ -563,21 +593,22 @@ export default function DiagnosticPage() {
                         : sectorObj.en
                       : ''}
                 </div>
-                <div className="text-6xl font-extrabold text-[#F9B224] leading-none my-2">{scores.pct}%</div>
-                <div className={`inline-block rounded-full border px-3.5 py-1 text-xs font-extrabold mb-3 ${tier.tone}`}>
+                <div className="text-6xl font-headline font-bold text-primary leading-none my-2">{scores.pct}%</div>
+                <div className={cn('inline-block rounded-full border px-3.5 py-1 text-xs font-bold mb-3', tier.tone)}>
                   {tier.label}
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">{tier.desc}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{tier.desc}</p>
               </div>
 
-              <div className="md:col-span-5 flex justify-center rounded-2xl bg-[#0A0C10] border border-white/10 p-3">
+              <div className="md:col-span-5 flex justify-center rounded-2xl bg-background/50 border border-border/40 p-3 text-foreground">
                 <svg width="280" height="250" viewBox="0 0 320 280" aria-label="Maturity Radar">
                   {[0.25, 0.5, 0.75, 1].map((f) => (
                     <polygon
                       key={f}
                       points={radarPoints(() => f)}
                       fill="none"
-                      stroke="rgba(255,255,255,0.12)"
+                      stroke="currentColor"
+                      strokeOpacity="0.16"
                       strokeWidth="1"
                     />
                   ))}
@@ -589,13 +620,22 @@ export default function DiagnosticPage() {
                     const ly = 140 + Math.sin(a) * 114;
                     return (
                       <g key={p.id}>
-                        <line x1="160" y1="140" x2={x2} y2={y2} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                        <line
+                          x1="160"
+                          y1="140"
+                          x2={x2}
+                          y2={y2}
+                          stroke="currentColor"
+                          strokeOpacity="0.16"
+                          strokeWidth="1"
+                        />
                         <text
                           x={lx}
                           y={ly}
-                          fill="#CBD5E1"
+                          fill="currentColor"
+                          fillOpacity="0.85"
                           fontSize="10.5"
-                          fontWeight="700"
+                          fontWeight="600"
                           textAnchor="middle"
                           dominantBaseline="middle"
                         >
@@ -606,8 +646,8 @@ export default function DiagnosticPage() {
                   })}
                   <polygon
                     points={radarPoints((i) => Math.max(0.12, scores.pillarScores[i].pct / 100))}
-                    fill="rgba(100,255,218,0.22)"
-                    stroke="#64FFDA"
+                    fill="hsl(var(--primary) / 0.22)"
+                    stroke="hsl(var(--primary))"
                     strokeWidth="2.2"
                   />
                   {scores.pillarScores.map((p, i) => {
@@ -619,8 +659,8 @@ export default function DiagnosticPage() {
                         cx={160 + Math.cos(a) * 92 * frac}
                         cy={140 + Math.sin(a) * 92 * frac}
                         r="4.5"
-                        fill="#F9B224"
-                        stroke="#0A0C10"
+                        fill="hsl(var(--primary))"
+                        stroke="hsl(var(--background))"
                         strokeWidth="1.5"
                       />
                     );
@@ -629,49 +669,65 @@ export default function DiagnosticPage() {
               </div>
             </div>
 
-            <h3 className="text-base font-extrabold text-[#F9B224] mb-3">
+            <h3 className={cn('text-base font-bold text-primary mb-3', !isAr && 'font-headline')}>
               {isAr ? 'تفصيل الجاهزية حسب المحاور الخمسة' : '5-Pillar Readiness Breakdown'}
             </h3>
             <div className="grid gap-3 mb-7">
               {scores.pillarScores.map((p) => {
-                const col = p.pct < 45 ? '#FF5C5C' : p.pct < 75 ? '#F9B224' : '#64FFDA';
+                const isLow = p.pct < 45;
+                const isHigh = p.pct >= 75;
                 return (
-                  <div key={p.id} className="rounded-xl border border-white/10 bg-[#161D29] px-4 py-3">
-                    <div className="flex justify-between text-sm font-bold mb-2">
-                      <span>{isAr ? p.ar : p.en}</span>
-                      <span style={{ color: col }}>{p.pct}%</span>
+                  <div key={p.id} className="rounded-xl border border-border/40 bg-background/40 px-4 py-3">
+                    <div className="flex justify-between text-sm font-semibold mb-2">
+                      <span className="text-foreground">{isAr ? p.ar : p.en}</span>
+                      <span className={isLow ? 'text-destructive' : isHigh ? 'text-cv-teal' : 'text-primary'}>
+                        {p.pct}%
+                      </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#0A0C10] overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${p.pct}%`, backgroundColor: col }} />
+                    <div className="h-2 rounded-full bg-background/80 border border-border/30 overflow-hidden">
+                      <div
+                        className={cn(
+                          'h-full rounded-full transition-all duration-500',
+                          isLow ? 'bg-destructive' : isHigh ? 'bg-cv-teal' : 'bg-primary'
+                        )}
+                        style={{ width: `${p.pct}%` }}
+                      />
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <h3 className="text-base font-extrabold text-[#F9B224] mb-3">
+            <h3 className={cn('text-base font-bold text-primary mb-3', !isAr && 'font-headline')}>
               {isAr ? 'أبرز 3 فجوات مخاطر وخطة الـ 90 يوماً' : 'Top 3 Risk Gaps & 90-Day Remediation Priorities'}
             </h3>
             <div className="grid gap-3 mb-7">
               {scores.rankedGaps.map((g, gIdx) => {
-                const borderCol = g.score <= 1 ? 'border-s-[#FF5C5C]' : g.score === 2 ? 'border-s-[#F9B224]' : 'border-s-[#64FFDA]';
+                const borderCol =
+                  g.score <= 1 ? 'border-s-destructive' : g.score === 2 ? 'border-s-primary' : 'border-s-cv-teal';
                 return (
-                  <div key={g.idx} className={`rounded-xl border border-white/10 border-s-4 ${borderCol} bg-[#161D29] p-4`}>
-                    <div className="text-sm font-extrabold mb-1">
+                  <div
+                    key={g.idx}
+                    className={cn(
+                      'rounded-xl border border-border/40 border-s-4 bg-background/40 p-4',
+                      borderCol
+                    )}
+                  >
+                    <div className="text-sm font-bold text-foreground mb-1">
                       #{gIdx + 1} · {isAr ? g.pillar.ar : g.pillar.en} ({Math.round((g.score / 3) * 100)}%)
                     </div>
-                    <div className="text-xs text-slate-400 mb-1.5">{isAr ? g.q.ar : g.q.en}</div>
-                    <div className="text-sm text-slate-200">{isAr ? g.q.fixAr : g.q.fixEn}</div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{isAr ? g.q.ar : g.q.en}</div>
+                    <div className="text-sm text-foreground/90">{isAr ? g.q.fixAr : g.q.fixEn}</div>
                   </div>
                 );
               })}
             </div>
 
-            <div className="rounded-2xl border border-[#F9B224]/40 bg-gradient-to-br from-[#074F57]/40 to-[#11161F] p-5 print:hidden no-print">
-              <div className="text-base font-extrabold mb-1">
+            <div className="rounded-2xl border border-primary/40 bg-primary/10 backdrop-blur-sm p-5 print:hidden no-print">
+              <div className={cn('text-base font-bold text-foreground mb-1', !isAr && 'font-headline')}>
                 {isAr ? 'الخطوة التالية: احفظ التقرير أو ناقش النتائج' : 'Next Step: Save Your PDF Scorecard or Discuss Findings'}
               </div>
-              <p className="text-xs sm:text-sm text-slate-300 mb-4">
+              <p className="text-xs sm:text-sm text-muted-foreground mb-4">
                 {isAr
                   ? 'يمكنك حفظ البطاقة كملف PDF لعرضها على اللجنة التوجيهية، أو مشاركة ملخص النتيجة مع م. سامح موسى لمراجعة أولويات الـ 90 يوماً.'
                   : 'Print this scorecard as a clean PDF for your Steering Committee, or share your summary with Eng. Sameh Moussa to review 90-day closure priorities.'}
@@ -680,7 +736,7 @@ export default function DiagnosticPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F9B224] to-[#E09A12] px-5 py-2.5 text-sm font-extrabold text-[#0A0C10]"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition"
                 >
                   <Download className="w-4 h-4" />
                   {isAr ? 'حفظ التقرير PDF / طباعة' : 'Save as PDF / Print'}
@@ -688,14 +744,14 @@ export default function DiagnosticPage() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#161D29] px-4 py-2.5 text-sm font-bold hover:border-[#64FFDA]/60"
+                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/70 transition"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#64FFDA]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
                   {copied ? (isAr ? 'تم النسخ!' : 'Copied!') : isAr ? 'نسخ ملخص النتيجة' : 'Copy Summary'}
                 </button>
                 <a
-                  href={`mailto:sameh@samehinsights.com?subject=${encodeURIComponent(`KSA AI & EPMO Readiness Diagnostic (${scores.pct}%)`)}&body=${encodeURIComponent(plainSummary)}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#161D29] px-4 py-2.5 text-sm font-bold hover:border-[#64FFDA]/60"
+                  href={`mailto:Sameh@samehinsights.com?subject=${encodeURIComponent(`KSA AI & EPMO Readiness Diagnostic (${scores.pct}%)`)}&body=${encodeURIComponent(plainSummary)}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/70 transition"
                 >
                   <Mail className="w-4 h-4" />
                   {isAr ? 'مناقشة بالإيميل' : 'Discuss via Email'}
@@ -704,7 +760,7 @@ export default function DiagnosticPage() {
                   href="https://www.linkedin.com/in/samehmoussa/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#161D29] px-4 py-2.5 text-sm font-bold hover:border-[#64FFDA]/60"
+                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/70 transition"
                 >
                   <Linkedin className="w-4 h-4" />
                   LinkedIn
@@ -716,7 +772,7 @@ export default function DiagnosticPage() {
                     setIdx(0);
                     setView('intro');
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#161D29] px-4 py-2.5 text-sm font-bold hover:border-[#F9B224]/60"
+                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/70 transition"
                 >
                   <RotateCcw className="w-4 h-4" />
                   {isAr ? 'إعادة التقييم' : 'Retake'}
