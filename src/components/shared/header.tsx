@@ -19,7 +19,8 @@ import {
   User,
   Mail,
   Handshake,
-  Trophy
+  Trophy,
+  Sparkles
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useAuth, useUser, useCollection } from '@/firebase';
@@ -160,6 +161,19 @@ export default function Header() {
                 </div>
                 
                 <div className="flex items-center gap-1 shrink-0">
+                    <Link
+                        href="/diagnostic"
+                        className={cn(
+                            'inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 whitespace-nowrap mr-1',
+                            pathname.startsWith('/diagnostic')
+                                ? 'bg-primary text-primary-foreground shadow-sm'
+                                : 'border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground'
+                        )}
+                    >
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span className="hidden sm:inline">AI &amp; EPMO Check</span>
+                        <span className="sm:hidden">Check</span>
+                    </Link>
                     {loading ? (
                     <Skeleton className="h-10 w-10 rounded-full" />
                     ) : (user && !isAnonymous) ? (
